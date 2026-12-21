@@ -46,6 +46,8 @@ The five tracks cover imaging and omics, radiology and pathology, multiple imagi
 
 ## Feedback and citation · 反馈与引用
 
+**Contact · 联系邮箱**　Hongwei Liu · [zzuhongwei@gmail.com](mailto:zzuhongwei@gmail.com)
+
 [Suggest a dataset or report a correction · 推荐数据集或提交纠错](https://github.com/liuhongwei2018/OncoModal-Atlas/issues/new). Please include a public link or DOI and the modalities involved. 请仅提供公开链接、DOI 和配对信息，勿上传患者资料、个人标识或受控文件。
 
 **Hongwei Liu. OncoModal — Multimodal Cancer Dataset Atlas. Catalogue v1.3.0 (2026).** [https://oncomodal.pages.dev/](https://oncomodal.pages.dev/)
