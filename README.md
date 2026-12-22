@@ -16,6 +16,35 @@
 >
 > 如果 OncoModal 帮你找到了适合研究的数据，欢迎点击本页右上角的 **Star**，方便下次回来查找。
 
+## Query with an AI assistant · 用大模型查询
+
+[API guide · 接口说明](https://oncomodal.pages.dev/api/) · [Dataset directory · 数据集目录](https://oncomodal.pages.dev/datasets/) · [GitHub index · 仓库内索引](CATALOGUE.md) · [llms.txt](https://oncomodal.pages.dev/llms.txt) · [OpenAPI 3.1](https://oncomodal.pages.dev/openapi.json)
+
+Use the public read-only API from a web-enabled assistant or a script. No sign-in or API key is required. Search by cancer type, study, modality or clinical endpoint. For clients without query support, open the [JSON index](https://oncomodal.pages.dev/api/v1/index.json) and follow `record_url`. If your tool can read only GitHub, search the [text snapshot of all 549 pairings](llms-full.txt) by dataset or cohort ID.
+
+把下面这句话复制给能访问网页的模型，即可查阅一个具体队列。只需使用公开队列名和筛选条件，请勿发送病历或患者标识。
+
+> 请读取 https://oncomodal.pages.dev/api/v1/cohorts/EAC74.json ，查找食管腺癌队列无病间期（DFI）主分析，分别报告队列总人数、可评估人数、事件数和删失人数。列出目录版本、原始来源及引用链接。无法读取时请说明。
+
+| Research question · 研究问题 | Live query · 在线查数 | Catalogue v1.3.2 · 核对值 |
+| --- | --- | --- |
+| TCGA-ESCA · WSI + RNA-seq by patient · 同一患者 | [JSON](https://oncomodal.pages.dev/api/v1/search?q=TCGA-ESCA&mod=WSI,RNA) · [Evidence](https://oncomodal.pages.dev/datasets/OP-TCGA-ESCA/) | 184 / 185 |
+| ESCC94 · Esophageal squamous cell carcinoma · 食管鳞癌 | [JSON](https://oncomodal.pages.dev/api/v1/search?q=ESCC94) · [Evidence](https://oncomodal.pages.dev/cohorts/ESCC94/) | 94 / 95 |
+| EAC74 · Esophageal adenocarcinoma · 食管腺癌 | [JSON](https://oncomodal.pages.dev/api/v1/cohorts/EAC74.json) · [Evidence](https://oncomodal.pages.dev/cohorts/EAC74/) | 74 / 88 |
+| EAC74 · Disease-free interval · 无病间期 | [JSON](https://oncomodal.pages.dev/api/v1/search?q=EAC74&clinical=DFI) | 22 / 74 eligible · 2 events · 20 censored |
+
+ESCC94 and EAC74 match whole-slide tissue images, RNA-seq, somatic mutations and DNA methylation to the same primary tumor sample. Both belong to TCGA-ESCA. Do not add their counts to the parent project. 这两个队列按原发样本编号配对，不能据此认定取材区域完全一致。结局可评估人数与事件数应分开报告。
+
+### Search from R · 用 R 检索
+
+```r
+url <- "https://oncomodal.pages.dev/api/v1/search?organ=Lung&mod=WSI,RNA&exact=1"
+x <- jsonlite::fromJSON(url)
+x$results[c("dataset_id", "n", "denominator", "unit", "level", "access", "citation_url")]
+```
+
+Each result shows one pairing per dataset. Follow `next_offset` for additional pages and `record_url` for details. Use the [filter codes](https://oncomodal.pages.dev/api/v1/vocabulary.json) or [plain-text catalogue](https://oncomodal.pages.dev/llms-full.txt). Cite `citation_url`, the version and the original source. 报告配对定义、单位、分母、证据等级和获取条件。`null` 表示未知，`0` 表示已核实为零。
+
 ## One cohort, three questions · 同一队列的三种配对
 
 [TCGA-ESCA](https://oncomodal.pages.dev/#/explore?q=TCGA-ESCA&ds=OP-TCGA-ESCA) covers esophageal carcinoma. Select a pairing below to see how the eligible patient count changes.
@@ -34,7 +63,7 @@ Requiring FFPE diagnostic slides leaves **29 fewer patients** for the RNA-seq an
 
 ## Catalogue · 目录范围
 
-**v1.3.0 · 2026-12-20** &nbsp;|&nbsp; **147** resources · 资源 &nbsp;|&nbsp; **546** pairing records · 配对明细 &nbsp;|&nbsp; **33** TCGA projects &nbsp;|&nbsp; **14** CPTAC collections
+**v1.3.2 · 2026-12-21** &nbsp;|&nbsp; **147** resources · 资源 &nbsp;|&nbsp; **549** pairing records · 配对明细 &nbsp;|&nbsp; **33** TCGA projects &nbsp;|&nbsp; **14** CPTAC collections
 
 The five tracks cover imaging and omics, radiology and pathology, multiple imaging modalities, images and text, and spatial profiling with histology. Records may share cohorts. Check whether each count refers to patients, samples or sections. An unknown count is distinct from zero.
 
@@ -50,6 +79,6 @@ The five tracks cover imaging and omics, radiology and pathology, multiple imagi
 
 [Suggest a dataset or report a correction · 推荐数据集或提交纠错](https://github.com/liuhongwei2018/OncoModal-Atlas/issues/new). Please include a public link or DOI and the modalities involved. 请仅提供公开链接、DOI 和配对信息，勿上传患者资料、个人标识或受控文件。
 
-**Hongwei Liu. OncoModal — Multimodal Cancer Dataset Atlas. Catalogue v1.3.0 (2026).** [https://oncomodal.pages.dev/](https://oncomodal.pages.dev/)
+**Hongwei Liu. OncoModal — Multimodal Cancer Dataset Atlas. Catalogue v1.3.2 (2026).** [https://oncomodal.pages.dev/](https://oncomodal.pages.dev/)
 
 Please also cite the original datasets and publications you use. 使用具体数据集时，请同时引用原始数据及相关论文。

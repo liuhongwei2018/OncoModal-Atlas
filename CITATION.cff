@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite OncoModal and the original datasets and publications used in your research."
+type: dataset
+title: "OncoModal — Multimodal Cancer Dataset Atlas"
+authors:
+  - family-names: "Liu"
+    given-names: "Hongwei"
+version: "1.3.2"
+date-released: 2026-12-21
+url: "https://oncomodal.pages.dev/"
+repository: "https://github.com/liuhongwei2018/OncoModal-Atlas"
+abstract: "Public catalogue of multimodal cancer dataset pairings with matching definitions, denominators, evidence levels and links to original sources."
+keywords:
+  - cancer
+  - multimodal datasets
+  - digital pathology
+  - medical imaging
+  - multi-omics
+  - spatial transcriptomics
+  - TCGA
+  - CPTAC

@@ -1,0 +1,1341 @@
+# OncoModal — Multimodal Cancer Dataset Atlas
+
+> Paired cancer data across pathology, radiology, molecular omics, clinical outcomes, reports and spatial profiling. Hongwei Liu · v1.3.2 · 2026-12-21 · 147 resources · 549 pairing records.
+
+肿瘤多模态配对数据库。支持按癌种、模态、队列及临床结局查询公开汇总。仅使用数据集名称和筛选条件，勿提交患者资料。
+
+Public GET requests need no sign-in. Use short keywords or filter codes. Preserve the matching definition, counting unit, denominator, evidence level, version and access conditions. A null count is unknown. Zero is an observed zero. Overlapping cohorts cannot be added. Cite the stable citation_url and original sources.
+
+## Search and retrieval
+
+- [API guide with runnable examples](https://oncomodal.pages.dev/api/)
+- [OpenAPI 3.1 schema](https://oncomodal.pages.dev/openapi.json)
+- [Bilingual filter vocabulary](https://oncomodal.pages.dev/api/v1/vocabulary.json)
+- [Dataset index with stable IDs](https://oncomodal.pages.dev/api/v1/index.json)
+- [Citable dataset pages](https://oncomodal.pages.dev/datasets/)
+- [All pairing definitions in text](https://oncomodal.pages.dev/llms-full.txt)
+- [Full public JSON metadata](https://oncomodal.pages.dev/data/oncopair_data.json)
+- [SQLite metadata snapshot](https://oncomodal.pages.dev/data/oncopair.sqlite)
+
+## Example queries
+
+- [TCGA-ESCA · WSI + RNA by patient · 按患者配对](https://oncomodal.pages.dev/api/v1/search?q=TCGA-ESCA&mod=WSI,RNA)
+- [ESCC94 · Esophageal squamous cell carcinoma · 同一样本四模态配对](https://oncomodal.pages.dev/api/v1/search?q=ESCC94)
+- [EAC74 · Disease-free interval · 食管腺癌无病间期](https://oncomodal.pages.dev/api/v1/search?q=EAC74&clinical=DFI)
+- [Lung · WSI + RNA, level A · 肺部肿瘤病理与转录组](https://oncomodal.pages.dev/api/v1/search?organ=Lung&mod=WSI,RNA&exact=1)
+
+## Sample-matched research cohorts
+
+- [ESCC94 · Esophageal SCC · 食管鳞癌](https://oncomodal.pages.dev/api/v1/cohorts/ESCC94.json)
+- [EAC74 · Esophageal adenocarcinoma · 食管腺癌](https://oncomodal.pages.dev/api/v1/cohorts/EAC74.json)
+
+## Project
+
+- [GitHub · documentation and citation](https://github.com/liuhongwei2018/OncoModal-Atlas)
+
+
+## Pairing records
+
+Each row gives an ID, a definition, the matched count with the denominator where available, the counting unit, evidence and access.
+
+### CPTAC-UCEC · Uterine Corpus Endometrial Carcinoma [OP-CPTAC-UCEC]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-UCEC/
+
+- OP-CPTAC-UCEC-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 86 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-UCEC-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-UCEC-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-UCEC-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-UCEC-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-PDA · Pancreatic Ductal Adenocarcinoma [OP-CPTAC-PDA]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-PDA/
+
+- OP-CPTAC-PDA-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 83 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-PDA-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 146 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 146 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-PDA-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-PDA-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-PDA-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-CCRCC · Clear Cell Renal Cell Carcinoma [OP-CPTAC-CCRCC]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-CCRCC/
+
+- OP-CPTAC-CCRCC-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 60 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-CCRCC-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 211 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 211 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-CCRCC-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-CCRCC-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-CCRCC-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-LUAD · Lung Adenocarcinoma [OP-CPTAC-LUAD]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-LUAD/
+
+- OP-CPTAC-LUAD-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 38 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-LUAD-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 222 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 222 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-LUAD-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-LUAD-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-LUAD-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-LSCC · Lung Squamous Cell Carcinoma [OP-CPTAC-LSCC]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-LSCC/
+
+- OP-CPTAC-LSCC-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 36 patients | C | open | 36 open radiology and pathology pairs. Restricted head CT is excluded. · 开放影像与病理配对 36 人，受控头部 CT 未另计。
+- OP-CPTAC-LSCC-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Published study subset of 89 participants. Whole-project overlap unknown. · Genome Medicine 论文筛选后 89 人有 H&E 切片和 RNA 测序。另一预印本的 108 人可能重叠。 仅为研究子集，全库交集待核。
+- OP-CPTAC-LSCC-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-LSCC-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-LSCC-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-SAR · Sarcoma [OP-CPTAC-SAR]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-SAR/
+
+- OP-CPTAC-SAR-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 24 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-SAR-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列有放射和切片。GDC 资源栏仍写待发布，未确认同一批患者有哪项组学。
+- OP-CPTAC-SAR-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列有放射和切片。GDC 资源栏仍写待发布，未确认同一批患者有哪项组学。
+- OP-CPTAC-SAR-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列有放射和切片。GDC 资源栏仍写待发布，未确认同一批患者有哪项组学。
+- OP-CPTAC-SAR-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列有放射和切片。GDC 资源栏仍写待发布，未确认同一批患者有哪项组学。
+
+### CPTAC-CM · Cutaneous Melanoma [OP-CPTAC-CM]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-CM/
+
+- OP-CPTAC-CM-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 13 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-CM-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列出 GDC 链接，未见按组学划分的患者交集。放射与病理配对须单列。
+- OP-CPTAC-CM-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列出 GDC 链接，未见按组学划分的患者交集。放射与病理配对须单列。
+- OP-CPTAC-CM-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列出 GDC 链接，未见按组学划分的患者交集。放射与病理配对须单列。
+- OP-CPTAC-CM-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | No collection-wide intersection is established for this assay. · TCIA 列出 GDC 链接，未见按组学划分的患者交集。放射与病理配对须单列。
+
+### CPTAC-AML · Acute Myeloid Leukemia [OP-CPTAC-AML]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-AML/
+
+- OP-CPTAC-AML-1 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 3 patients | C | open | IDC radiology and pathology intersection. Does not establish joint proteomic or RNA counts. · IDC 索引中的放射与病理交集。不能用于推断蛋白组或转录组人数。
+- OP-CPTAC-AML-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-AML-3 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-AML-4 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-AML-5 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+
+### CPTAC-GBM · Glioblastoma [OP-CPTAC-GBM]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-GBM/
+
+- OP-CPTAC-GBM-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 94 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 94 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-GBM-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-GBM-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-GBM-4 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-GBM-5 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | controlled | Controlled radiology. · 放射端受控。
+
+### CPTAC-HNSCC · Head & Neck Squamous Cell Carcinoma [OP-CPTAC-HNSCC]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-HNSCC/
+
+- OP-CPTAC-HNSCC-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Published study subset of 85 participants. Whole-project overlap unknown. · Genome Medicine 论文筛选后 85 人有 H&E 切片和 RNA 测序。放射影像另行受控。 仅为研究子集，全库交集待核。
+- OP-CPTAC-HNSCC-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-HNSCC-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-HNSCC-4 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-HNSCC-5 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | controlled | Controlled radiology. · 放射端受控。
+
+### CPTAC-STAD · Stomach Adenocarcinoma [OP-CPTAC-STAD]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-STAD/
+
+- OP-CPTAC-STAD-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-STAD-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-STAD-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-STAD-4 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-STAD-5 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | C | open | TCIA reports 20 radiology participants and 168 pathology participants. Their intersection is unknown. · TCIA 公开 CT 或超声 20 人、病理切片 168 人，两端患者交集待核。
+
+### CPTAC-BRCA · Breast Invasive Carcinoma [OP-CPTAC-BRCA]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-BRCA/
+
+- OP-CPTAC-BRCA-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 106 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 106 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-BRCA-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-BRCA-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-BRCA-4 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | absent | Radiology not listed. · 来源记录未收录放射检查。
+
+### CPTAC-COAD · Colon Adenocarcinoma [OP-CPTAC-COAD]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-COAD/
+
+- OP-CPTAC-COAD-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Preprint subset of 103 participants. Whole-project overlap unknown. · SEQUOIA 预印本表 A2 报告 103 人有切片和 RNA 数据。表内合计差 1 人，正式版附表待核。 仅为预印本子集，全库交集待核。
+- OP-CPTAC-COAD-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-COAD-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-COAD-4 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | absent | Radiology not listed. · 来源记录未收录放射检查。
+
+### CPTAC-OV · Ovarian Serous Cystadenocarcinoma [OP-CPTAC-OV]
+
+https://oncomodal.pages.dev/datasets/OP-CPTAC-OV/
+
+- OP-CPTAC-OV-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-OV-2 | WSI ∩ proteomics · 病理切片 ∩ 蛋白组 | Unknown · 待核 patients | ? | pending | Published study subset of 35 participants. Whole-project overlap unknown. · 论文中 35 人的 113 张切片与质谱蛋白数据配对，各标记物有效人数为 12–35 人。 仅为研究子集，全库交集待核。
+- OP-CPTAC-OV-3 | WSI ∩ DNA · 病理切片 ∩ DNA | Unknown · 待核 patients | ? | pending | Program-level omics only. Pair count and joint access for this specific collection have not been established. · 项目层面有组学资源线索，未核实本集合相同患者的交集及双端访问。
+- OP-CPTAC-OV-4 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | absent | Radiology not listed. · 来源记录未收录放射检查。
+
+### ALCHEMIST-ALCH · Lung Cancer (NCI ALCHEMIST) [OP-GDC-001]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-001/
+
+- OP-GDC-001-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 1106 / 1175 patients | A | open | WSI∩RNA=1,106; WSI∩MAF=1,147; WSI∩Any=1,166; Tissue Slides only (no Diagnostic); GDC portal project (no single paper DOI) · 仅组织切片，不含诊断切片。
+- OP-GDC-001-2 | WSI ∩ MAF · 病理切片 ∩ MAF | 1147 / 1175 patients | A | open | WSI∩RNA=1,106; WSI∩MAF=1,147; WSI∩Any=1,166; Tissue Slides only (no Diagnostic); GDC portal project (no single paper DOI) · 仅组织切片，不含诊断切片。
+- OP-GDC-001-3 | WSI ∩ any omics · 病理切片 ∩ 任一组学 | 1166 / 1175 patients | A | open | WSI∩RNA=1,106; WSI∩MAF=1,147; WSI∩Any=1,166; Tissue Slides only (no Diagnostic); GDC portal project (no single paper DOI) · 仅组织切片，不含诊断切片。
+
+### HCMI-CMDC · Pan-Cancer (Human Cancer Models) [OP-GDC-002]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-002/
+
+- OP-GDC-002-1 | Primary tumor WSI ∩ RNA-seq · 原发肿瘤 WSI ∩ RNA-seq | 314 / 382 patients | A | open | IDC reports 810 slides from 382 people, including normal and tumour specimens. The existing 314 primary-tumour cases are nested in the broader 378-case intersection that allows model-derived RNA. · IDC 收录 382 人的 810 张 H&E 切片，含肿瘤和正常组织。NCI 说明 RNA 可能来自原发组织、配对正常组织或衍生模型。沿用已有原发肿瘤 WSI 与 RNA 配对 314 人，宽口径 378 人包含模型来源，不能相加。
+- OP-GDC-002-2 | WSI ∩ RNA (models included) · 病理切片 ∩ RNA（含模型） | 378 / 382 cases | A | open | WSI∩RNA=378 total, 314 primary tumor tissue (58% RNA from organoid/models); 85% Frozen slides; GDC portal project · 按病例编号取宽口径，含类器官等模型材料。与原发肿瘤限定的 314 人有重叠，不能相加。
+
+### CGCI-BLGSP · Burkitt Lymphoma [OP-GDC-003]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-003/
+
+- OP-GDC-003-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 252 / 292 cases | A | open | WSI∩RNA=252 (197 tumor tissue excl. cell lines); no WXS/WGS MAF (targeted MAF only); GDC portal project · 包含细胞系，限定肿瘤组织为 197。
+- OP-GDC-003-2 | WSI ∩ RNA (tumor tissue) · 病理切片 ∩ RNA（仅肿瘤组织） | 197 / 292 patients | A | open | WSI∩RNA=252 (197 tumor tissue excl. cell lines); no WXS/WGS MAF (targeted MAF only); GDC portal project · 包含细胞系，限定肿瘤组织为 197。
+
+### CGCI-HTMCP-CC · Cervical Cancer [OP-GDC-004]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-004/
+
+- OP-GDC-004-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 123 / 211 patients | A | open | WSI∩RNA=123; 120 open methylation; targeted MAF only; GDC portal project · 突变仅有靶向检测。
+
+### CDDP_EAGLE-1 · Lung Adenocarcinoma [OP-GDC-005]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-005/
+
+- OP-GDC-005-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 47 / 49 patients | A | open | WSI∩RNA=47; MAF/CNV/RNA complete + 49 open Pathology Report PDFs; GDC portal project · 另有 49 份病理报告，报告交集待核。
+- OP-GDC-005-2 | WSI ∩ report · 病理切片 ∩ 报告 | Unknown · 待核 patients | ? | open | WSI∩RNA=47; MAF/CNV/RNA complete + 49 open Pathology Report PDFs; GDC portal project · 另有 49 份病理报告，报告交集待核。
+
+### CGCI-HTMCP-DLBCL · Diffuse Large B-Cell Lymphoma [OP-GDC-006]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-006/
+
+- OP-GDC-006-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 34 / 43 patients | A | open | Archived WSI overlaps include RNA (34), CNV (35) and any omics (42). No new case-level join. · 原有切片与 RNA 配对数为 34。历史病例汇总支持切片与拷贝数结果 35 条，与任一组学 42 条，未按编号重算。
+- OP-GDC-006-2 | WSI × copy-number results (archived) · 切片 × 拷贝数结果（历史汇总） | 35 / 43 cases | B | open | The archived GDC aggregate has 35 cases for copy-number outputs. The former 42 covered any omics. No new ID join. · 历史 GDC 汇总的拷贝数结果为 35 条病例记录。原值 42 对应任一组学，未重算病例编号。
+- OP-GDC-006-any | WSI × any omics (archived) · 切片 × 任一组学（历史汇总） | 42 / 43 cases | B | open | The archived GDC aggregate has 35 cases for copy-number outputs. The former 42 covered any omics. No new ID join. · 历史 GDC 汇总的拷贝数结果为 35 条病例记录。原值 42 对应任一组学，未重算病例编号。
+
+### CCG-CUPP · Cancer of Unknown Primary [OP-GDC-007]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-007/
+
+- OP-GDC-007-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 29 / 272 patients | A | open | WSI∩RNA=29; WSI∩Any=33; 240/291 slides missing sample_type; GDC portal project · 部分切片缺失样本类型。
+- OP-GDC-007-2 | WSI ∩ any omics · 病理切片 ∩ 任一组学 | 33 / 272 patients | A | open | WSI∩RNA=29; WSI∩Any=33; 240/291 slides missing sample_type; GDC portal project · 部分切片缺失样本类型。
+
+### CGCI-HTMCP-LC · Lung Cancer [OP-GDC-008]
+
+https://oncomodal.pages.dev/datasets/OP-GDC-008/
+
+- OP-GDC-008-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA-seq | 26 / 27 patients | A | open | WSI∩RNA=26; no open MAF (CNV only); GDC portal project · 另有 CNV，未开放 MAF。
+
+### Five-Center Pulmonary Nodule CT + cfDNA · Lung Cancer (+ Benign Nodules) [OP-A-006]
+
+https://oncomodal.pages.dev/datasets/OP-A-006/
+
+- OP-A-006-1 | CT ∩ cfDNA end motifs · CT ∩ cfDNA 末端基序 | 2032 / 2032 patients | A | open | The five-centre cohort comprises 1,598 lung cancers and 434 benign cases. Figshare hosts derived cfDNA end motifs; its reuse terms need confirmation. Raw BAM files require GSA-Human approval and a data access agreement. · 五中心论文报告配对队列 2,032 人，肺癌 1,598 人、良性 434 人。CT 两个分卷和标注同属一个队列。Figshare 提供 cfDNA 末端基序衍生特征，其再利用许可待核。原始 BAM 需向 GSA-Human 申请并签署数据访问协议。
+- OP-A-006-2 | Lung cancer · CT ∩ cfDNA · 肺癌 · CT ∩ cfDNA | 1598 / 1598 patients | A | open | Pairing covered the full cohort. This subgroup excludes 434 benign nodules. · 全队列均有配对。此处仅计确诊肺癌，排除 434 例良性结节。
+
+### I-SPY2 (incl. ACRIN-6698) · Breast Cancer [OP-A-004]
+
+https://oncomodal.pages.dev/datasets/OP-A-004/
+
+- OP-A-004-1 | Breast MRI ∩ expression array · 乳腺 MRI ∩ 表达芯片 | 982 / 987 patients | A | open | GEO participant IDs matched 717 in ISPY2 and 265 in ACRIN-6698. No RPPA-specific count is available. · GEO 患者编号分别匹配 ISPY2 的 717 人和 ACRIN-6698 的 265 人。蛋白芯片交集未单列。
+
+### CGGA (Chinese Glioma Genome Atlas) · Glioma [OP-A-008]
+
+https://oncomodal.pages.dev/datasets/OP-A-008/
+
+- OP-A-008-1 | MRI ∩ any assay · MRI ∩ 任一组学 | 257 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-rna-combined | MRI × RNA-seq (deduplicated) · MRI × RNA 测序（去重合并） | 190 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-2 | MRI ∩ RNA-seq (693 cohort) · MRI ∩ RNA 测序（693 队列） | 127 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-3 | MRI ∩ RNA-seq (325 cohort) · MRI ∩ RNA 测序（325 队列） | 63 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-4 | MRI ∩ WES · MRI ∩ 外显子组 | 94 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-5 | MRI ∩ expression array · MRI ∩ 表达芯片 | 86 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-6 | MRI ∩ methylation array · MRI ∩ 甲基化芯片 | 45 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-dna | MRI × RNA-seq × WES · MRI × RNA 测序 × 外显子组 | 88 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-array | MRI × RNA-seq × Expression array · MRI × RNA 测序 × 表达芯片 | 25 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-meth | MRI × RNA-seq × DNA methylation · MRI × RNA 测序 × 甲基化芯片 | 7 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-dna-array | MRI × WES × Expression array · MRI × 外显子组 × 表达芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-dna-meth | MRI × WES × DNA methylation · MRI × 外显子组 × 甲基化芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-array-meth | MRI × Expression array × DNA methylation · MRI × 表达芯片 × 甲基化芯片 | 43 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-dna-array | MRI × RNA-seq × WES × Expression array · MRI × RNA 测序 × 外显子组 × 表达芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-dna-meth | MRI × RNA-seq × WES × DNA methylation · MRI × RNA 测序 × 外显子组 × 甲基化芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-array-meth | MRI × RNA-seq × Expression array × DNA methylation · MRI × RNA 测序 × 表达芯片 × 甲基化芯片 | 5 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-dna-array-meth | MRI × WES × Expression array × DNA methylation · MRI × 外显子组 × 表达芯片 × 甲基化芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+- OP-A-008-all-rna-dna-array-meth | MRI × RNA-seq × WES × Expression array × DNA methylation · MRI × RNA 测序 × 外显子组 × 表达芯片 × 甲基化芯片 | 0 / 268 patients | A | open | 268 MRI keys. The RNA-seq arms cover 127 and 63 non-overlapping keys. Other assay cohorts may overlap. · 以 268 个 MRI 病例编号为分母。两组 RNA 测序各匹配 127 和 63 人，编号无重合，合并为 190 人。其他检测分支可能重叠。
+
+### lungNENomics · Lung Neuroendocrine Tumors [OP-A-007]
+
+https://oncomodal.pages.dev/datasets/OP-A-007/
+
+- OP-A-007-1 | WSI ∩ (RNA-seq or WGS) · 病理切片 ∩（RNA 测序或 WGS） | 182 / 198 samples | A | open | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. The default union covers RNA or WGS only. Methylation batches await file verification and are reported separately. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。 本项仅计 RNA 或 WGS，甲基化批次的文件可用性待核，另列。
+- OP-A-007-2 | WSI ∩ RNA-seq · 病理切片 ∩ RNA 测序 | 174 / 198 samples | A | open | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-3 | WSI ∩ WGS · 病理切片 ∩ WGS | 65 / 198 samples | A | open | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-all-meth | WSI × DNA methylation · WSI × 甲基化芯片 | 179 / 198 samples | A | pending | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-all-rna-dna | WSI × RNA-seq × WGS · WSI × RNA 测序 × WGS | 57 / 198 samples | A | open | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-all-rna-meth | WSI × RNA-seq × DNA methylation · WSI × RNA 测序 × 甲基化芯片 | 161 / 198 samples | A | pending | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-all-dna-meth | WSI × WGS × DNA methylation · WSI × WGS × 甲基化芯片 | 61 / 198 samples | A | pending | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+- OP-A-007-all-rna-dna-meth | WSI × RNA-seq × WGS × DNA methylation · WSI × RNA 测序 × WGS × 甲基化芯片 | 53 / 198 samples | A | pending | WSI index matched against assay batch indicators. 192 of 198 keys matched one metadata record. Counts are samples, before file and QC checks. · 按 Manuscript_ID 匹配切片与非空组学批次。198 个切片端编号中有 192 个对应唯一记录。按样本计，原始数据及质控后交集未核。
+
+### CHIMERA Task 3 (NMIBC) · Bladder Cancer (NMIBC) [OP-A-009]
+
+https://oncomodal.pages.dev/datasets/OP-A-009/
+
+- OP-A-009-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA 测序 | 176 / 176 patients | A | open | Each public training case directory includes H&E and normalized RNA expression. Check slides for file integrity. · 公开训练集逐病例目录同时含 HE 切片和归一化 RNA 表达。部分切片需另做可读性质控。
+
+### TransNEO Breast Cancer Cohort · Breast Cancer [OP-A-005]
+
+https://oncomodal.pages.dev/datasets/OP-A-005/
+
+- OP-A-005-1 | WSI ∩ RNA-seq · 病理切片 ∩ RNA 测序 | 160 / 162 patients | A | open | 160 donors in the slide tables match the 162 RNA columns. Raw reads require approval. · 切片表按供者编号去重，匹配表达矩阵的 162 个样本列，共 160 人。原始测序需申请。
+
+### I-SPY1 (ACRIN 6657) · Breast Cancer [OP-A-003]
+
+https://oncomodal.pages.dev/datasets/OP-A-003/
+
+- OP-A-003-1 | Breast MRI ∩ expression array · 乳腺 MRI ∩ 表达芯片 | 149 / 222 patients | A | open | GSE22226 channel 2 trial IDs matched 149 participants in TCIA. · 根据 GSE22226 第二通道的试验编号匹配 TCIA，得到 149 人。
+
+### NSCLC Radiogenomics · NSCLC (Lung) [OP-A-001]
+
+https://oncomodal.pages.dev/datasets/OP-A-001/
+
+- OP-A-001-1 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA 测序 | 130 / 211 patients | A | open | GSE103584 and TCIA match directly for 130 participants across CT, PET and RNA. In 129, CT and PET share a study ID. Tissue timing was not checked. · GSE103584 与 TCIA 按病例编号直接匹配。130 人有 CT、PET 和 RNA，其中 129 人的 CT 和 PET 具有相同的检查标识，影像与取材时间未限定。
+- OP-A-001-2 | CT ∩ PET | 201 / 211 patients | A | open | 201 participants had both CT and PET, 199 in a common imaging study. · 按患者合并 CT 与 PET 序列，201 人有两类影像，其中 199 人的 CT 和 PET 具有相同检查标识。
+- OP-A-001-ct-rna | CT × RNA | 130 / 211 patients | A | open | GSE103584 and TCIA match directly for 130 participants across CT, PET and RNA. In 129, CT and PET share a study ID. Tissue timing was not checked. · GSE103584 与 TCIA 按病例编号直接匹配。130 人有 CT、PET 和 RNA，其中 129 人的 CT 和 PET 具有相同的检查标识，影像与取材时间未限定。
+- OP-A-001-pet-rna | PET × RNA | 130 / 211 patients | A | open | GSE103584 and TCIA match directly for 130 participants across CT, PET and RNA. In 129, CT and PET share a study ID. Tissue timing was not checked. · GSE103584 与 TCIA 按病例编号直接匹配。130 人有 CT、PET 和 RNA，其中 129 人的 CT 和 PET 具有相同的检查标识，影像与取材时间未限定。
+- OP-A-001-ct-pet-rna | CT × PET × RNA | 130 / 211 patients | A | open | GSE103584 and TCIA match directly for 130 participants across CT, PET and RNA. In 129, CT and PET share a study ID. Tissue timing was not checked. · GSE103584 与 TCIA 按病例编号直接匹配。130 人有 CT、PET 和 RNA，其中 129 人的 CT 和 PET 具有相同的检查标识，影像与取材时间未限定。
+
+### NSCLC-Radiomics-Genomics (Lung3) · NSCLC (Lung) [OP-A-002]
+
+https://oncomodal.pages.dev/datasets/OP-A-002/
+
+- OP-A-002-1 | CT ∩ expression array (inferred) · CT ∩ 表达芯片（推断） | 89 / 89 patients | B | open | The naming convention suggests 89 matches. Confirm the mapping against the clinical table before use. · 按 GEO 和 TCIA 的顺序命名规则得到 89 个候选对应，缺少明示映射。建模前需核对临床表。
+
+### TCGA-BRCA · Breast Invasive Carcinoma [OP-TCGA-BRCA]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-BRCA/
+
+- OP-TCGA-BRCA-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 1095 / 1098 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-BRCA-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 1059 / 1098 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-BRCA-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 1098 / 1098 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-BRCA-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 1098 / 1098 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-BRCA-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-BRCA-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-BRCA-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 139 / 1098 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-BRCA-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-BRCA-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-UCEC · Uterine Corpus Endometrial Carcinoma [OP-TCGA-UCEC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-UCEC/
+
+- OP-TCGA-UCEC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 557 / 560 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UCEC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 502 / 560 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-UCEC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 559 / 560 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-UCEC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 560 / 560 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UCEC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-UCEC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-UCEC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 65 / 560 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-UCEC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-UCEC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-KIRC · Kidney Renal Clear Cell Carcinoma [OP-TCGA-KIRC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-KIRC/
+
+- OP-TCGA-KIRC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 533 / 537 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KIRC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 510 / 537 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-KIRC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 536 / 537 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-KIRC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 537 / 537 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KIRC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KIRC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KIRC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 267 / 537 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-KIRC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-KIRC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-LUAD · Lung Adenocarcinoma [OP-TCGA-LUAD]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-LUAD/
+
+- OP-TCGA-LUAD-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 518 / 585 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LUAD-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 475 / 585 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-LUAD-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 520 / 585 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-LUAD-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 522 / 585 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LUAD-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LUAD-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LUAD-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 31 / 585 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-LUAD-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-LUAD-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-HNSC · Head and Neck Squamous Cell Carcinoma [OP-TCGA-HNSC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-HNSC/
+
+- OP-TCGA-HNSC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 516 / 528 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-HNSC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 443 / 528 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-HNSC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 523 / 528 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-HNSC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 523 / 528 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-HNSC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-HNSC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-HNSC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | controlled | Radiology is controlled. A zero count cannot be inferred. · 放射端受控，未按零人处理。
+
+### TCGA-LGG · Brain Lower Grade Glioma [OP-TCGA-LGG]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-LGG/
+
+- OP-TCGA-LGG-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 516 / 516 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LGG-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 491 / 516 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-LGG-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 516 / 516 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-LGG-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 516 / 516 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LGG-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LGG-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LGG-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | controlled | Radiology is controlled. A zero count cannot be inferred. · 放射端受控，未按零人处理。
+
+### TCGA-THCA · Thyroid Carcinoma [OP-TCGA-THCA]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-THCA/
+
+- OP-TCGA-THCA-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 505 / 507 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-THCA-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 504 / 507 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-THCA-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 507 / 507 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-THCA-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 507 / 507 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-THCA-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-THCA-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-THCA-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 6 / 507 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-THCA-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-THCA-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-LUSC · Lung Squamous Cell Carcinoma [OP-TCGA-LUSC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-LUSC/
+
+- OP-TCGA-LUSC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 501 / 504 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LUSC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 476 / 504 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-LUSC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 504 / 504 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-LUSC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 504 / 504 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LUSC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LUSC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LUSC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 37 / 504 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-LUSC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-LUSC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-PRAD · Prostate Adenocarcinoma [OP-TCGA-PRAD]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-PRAD/
+
+- OP-TCGA-PRAD-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 497 / 500 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PRAD-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 401 / 500 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-PRAD-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 498 / 500 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-PRAD-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 500 / 500 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PRAD-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-PRAD-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-PRAD-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 14 / 500 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-PRAD-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-PRAD-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-SKCM · Skin Cutaneous Melanoma [OP-TCGA-SKCM]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-SKCM/
+
+- OP-TCGA-SKCM-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 469 / 470 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-SKCM-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 432 / 470 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-SKCM-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 470 / 470 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-SKCM-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 470 / 470 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-SKCM-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-SKCM-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-COAD · Colon Adenocarcinoma [OP-TCGA-COAD]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-COAD/
+
+- OP-TCGA-COAD-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 458 / 461 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-COAD-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 449 / 461 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-COAD-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 460 / 461 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-COAD-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 460 / 461 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-COAD-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-COAD-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-COAD-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 21 / 461 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-COAD-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-COAD-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-OV · Ovarian Serous Cystadenocarcinoma [OP-TCGA-OV]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-OV/
+
+- OP-TCGA-OV-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 427 / 608 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-OV-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 84 / 608 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-OV-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 585 / 608 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-OV-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 590 / 608 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-OV-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-OV-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-OV-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 142 / 608 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-OV-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-OV-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-STAD · Stomach Adenocarcinoma [OP-TCGA-STAD]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-STAD/
+
+- OP-TCGA-STAD-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 415 / 443 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-STAD-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 389 / 443 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-STAD-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 443 / 443 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-STAD-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 443 / 443 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-STAD-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-STAD-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-STAD-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 46 / 443 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-STAD-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-STAD-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-BLCA · Bladder Urothelial Carcinoma [OP-TCGA-BLCA]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-BLCA/
+
+- OP-TCGA-BLCA-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 406 / 412 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-BLCA-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 380 / 412 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-BLCA-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 412 / 412 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-BLCA-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 412 / 412 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-BLCA-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-BLCA-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-BLCA-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 120 / 412 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-BLCA-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-BLCA-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | A study selected 76 participants for a CT, WSI and RNA analysis. The complete intersection remains unknown. · 论文按标准筛选 76 人进行 CT、WSI 和转录组研究。全库三端交集仍待核。
+
+### TCGA-LIHC · Liver Hepatocellular Carcinoma [OP-TCGA-LIHC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-LIHC/
+
+- OP-TCGA-LIHC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 371 / 377 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LIHC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 359 / 377 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-LIHC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 377 / 377 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-LIHC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 377 / 377 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-LIHC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LIHC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-LIHC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 97 / 377 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-LIHC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-LIHC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-CESC · Cervical Squamous Cell Carcinoma and Endocervical Adenocarcinoma [OP-TCGA-CESC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-CESC/
+
+- OP-TCGA-CESC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 304 / 307 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-CESC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 267 / 307 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-CESC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 307 / 307 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-CESC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 307 / 307 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-CESC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-CESC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-CESC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 54 / 307 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-CESC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-CESC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-GBM · Glioblastoma Multiforme [OP-TCGA-GBM]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-GBM/
+
+- OP-TCGA-GBM-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 293 / 617 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-GBM-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 195 / 617 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-GBM-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 492 / 617 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-GBM-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 602 / 617 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-GBM-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-GBM-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-GBM-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | Unknown · 待核 patients | ? | controlled | Radiology is controlled. A zero count cannot be inferred. · 放射端受控，未按零人处理。
+
+### TCGA-KIRP · Kidney Renal Papillary Cell Carcinoma [OP-TCGA-KIRP]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-KIRP/
+
+- OP-TCGA-KIRP-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 290 / 291 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KIRP-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 274 / 291 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-KIRP-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 291 / 291 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-KIRP-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 291 / 291 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KIRP-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KIRP-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KIRP-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 33 / 291 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-KIRP-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-KIRP-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-SARC · Sarcoma [OP-TCGA-SARC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-SARC/
+
+- OP-TCGA-SARC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 259 / 261 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-SARC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 252 / 261 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-SARC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 261 / 261 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-SARC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 261 / 261 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-SARC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-SARC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-SARC-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 5 / 261 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-SARC-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-SARC-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-ESCA · Esophageal Carcinoma [OP-TCGA-ESCA]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-ESCA/
+
+- OP-TCGA-ESCA-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 184 / 185 patients | A | open | Project-wide counts match by patient. Search ESCC94 or EAC74 for four modalities linked to one primary sample in 94 squamous cell and 74 adenocarcinoma cases, respectively. · 全项目按患者配对。搜索 ESCC94 或 EAC74，分别查看食管鳞癌 94 人和食管腺癌 74 人的同一原发样本四模态配对。
+- OP-TCGA-ESCA-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 155 / 185 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-ESCA-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 185 / 185 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-ESCA-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 185 / 185 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-ESCA-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-ESCA-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-ESCA-7 | CT ∩ WSI · CT ∩ 病理切片 | 16 / 185 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-ESCA-8 | CT ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-ESCA-9 | CT ∩ WSI ∩ RNA-seq · CT ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-ESCA-ESCC94 | ESCC · Tissue slide, RNA, somatic mutations and methylation from the same primary tumor sample · 食管鳞癌 · 同一原发肿瘤样本的组织切片、RNA、体细胞突变和甲基化 | 94 / 95 patients | A | open | ESCC94 · V2.6. 94 tissue slides, 205,427 patches and 32 descriptors. OS, PFI and DSS cover 94 patients each, DFI covers 64. Paired data provides aggregate tables and definitions. Shared sample IDs do not establish a shared tissue region. · ESCC94 · V2.6。94 张组织切片，205,427 个图块，32 项病理特征。OS、PFI、DSS 各 94 人，DFI 64 人。“配对数据”提供汇总表和字段说明。样本一致不能证明取材区域相同。
+- OP-TCGA-ESCA-EAC74 | EAC · Tissue slide, RNA, somatic mutations and methylation from one primary tumor sample · 食管腺癌 · 同一原发肿瘤样本的组织切片、RNA、体细胞突变和甲基化 | 74 / 88 patients | A | open | EAC74 · V2.7. 74 of 88 patients meet the same-sample rule. OS and PFI cover 74 each, DSS 72 and DFI 22 with 2 events. Paired data provides matching and outcome summaries only. Image and omics features are pending. · EAC74 · V2.7。88 人中 74 人符合严格配对。OS、PFI 各 74 人，DSS 72 人，DFI 22 人、2 个事件。“配对数据”提供配对和临床汇总，尚未提取病理与组学特征。
+- OP-TCGA-ESCA-EAC-WSI-RNA | EAC · Any WSI and RNA-seq by patient · 食管腺癌 · 按患者配对任一病理切片与 RNA 测序 | 88 / 88 patients | A | open | All 88 patients have slides and RNA. The count is 75 for one primary sample and 74 with matched mutations and methylation as well. Search EAC74 for the strict cohort. · 88 人同时有切片和 RNA。要求两者来自同一原发样本时为 75 人，进一步要求突变与甲基化也来自该样本时为 74 人。搜索 EAC74 可查看该子集。
+
+#### ESCC94 · https://oncomodal.pages.dev/cohorts/ESCC94/
+
+- main OS | 94/94 eligible | 31 events | 63 censored | 0 unavailable
+- main PFI | 94/94 eligible | 42 events | 52 censored | 0 unavailable
+- main DSS | 94/94 eligible | 20 events | 74 censored | 0 unavailable
+- main DFI | 64/94 eligible | 19 events | 45 censored | 30 unavailable
+- sensitivity OS | 86/86 eligible | 26 events | 60 censored | 0 unavailable
+- sensitivity PFI | 86/86 eligible | 39 events | 47 censored | 0 unavailable
+- sensitivity DSS | 86/86 eligible | 17 events | 69 censored | 0 unavailable
+- sensitivity DFI | 60/86 eligible | 19 events | 41 censored | 26 unavailable
+
+#### EAC74 · https://oncomodal.pages.dev/cohorts/EAC74/
+
+- main OS | 74/74 eligible | 34 events | 40 censored | 0 unavailable
+- main PFI | 74/74 eligible | 32 events | 42 censored | 0 unavailable
+- main DSS | 72/74 eligible | 20 events | 52 censored | 2 unavailable
+- main DFI | 22/74 eligible | 2 events | 20 censored | 52 unavailable
+
+### TCGA-PCPG · Pheochromocytoma and Paraganglioma [OP-TCGA-PCPG]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-PCPG/
+
+- OP-TCGA-PCPG-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 179 / 179 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PCPG-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 176 / 179 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-PCPG-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 179 / 179 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-PCPG-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 179 / 179 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PCPG-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-PCPG-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-PAAD · Pancreatic Adenocarcinoma [OP-TCGA-PAAD]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-PAAD/
+
+- OP-TCGA-PAAD-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 178 / 185 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PAAD-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 176 / 185 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-PAAD-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 185 / 185 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-PAAD-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 184 / 185 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-PAAD-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-PAAD-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-READ · Rectum Adenocarcinoma [OP-TCGA-READ]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-READ/
+
+- OP-TCGA-READ-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 167 / 172 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-READ-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 161 / 172 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-READ-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 170 / 172 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-READ-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 171 / 172 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-READ-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-READ-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-READ-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 3 / 172 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-READ-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-READ-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-TGCT · Testicular Germ Cell Tumors [OP-TCGA-TGCT]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-TGCT/
+
+- OP-TCGA-TGCT-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 150 / 263 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-TGCT-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 149 / 263 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-TGCT-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 150 / 263 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-TGCT-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 263 / 263 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-TGCT-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-TGCT-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-THYM · Thymoma [OP-TCGA-THYM]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-THYM/
+
+- OP-TCGA-THYM-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 120 / 124 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-THYM-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 117 / 124 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-THYM-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 124 / 124 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-THYM-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 124 / 124 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-THYM-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-THYM-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-MESO · Mesothelioma [OP-TCGA-MESO]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-MESO/
+
+- OP-TCGA-MESO-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 87 / 87 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-MESO-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 75 / 87 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-MESO-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 87 / 87 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-MESO-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 87 / 87 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-MESO-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-MESO-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-UVM · Uveal Melanoma [OP-TCGA-UVM]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-UVM/
+
+- OP-TCGA-UVM-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 80 / 80 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UVM-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 80 / 80 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-UVM-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 80 / 80 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-UVM-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 80 / 80 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UVM-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-UVM-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-ACC · Adrenocortical Carcinoma [OP-TCGA-ACC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-ACC/
+
+- OP-TCGA-ACC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 79 / 92 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-ACC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 55 / 92 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-ACC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 92 / 92 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-ACC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 92 / 92 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-ACC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-ACC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-KICH · Kidney Chromophobe [OP-TCGA-KICH]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-KICH/
+
+- OP-TCGA-KICH-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 66 / 113 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KICH-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 66 / 113 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-KICH-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 66 / 113 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-KICH-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 113 / 113 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-KICH-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KICH-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-KICH-7 | Radiology ∩ WSI · 放射影像 ∩ 病理切片 | 15 / 113 patients | A | open | Prior IDC audit matched radiology and slide microscopy within collection by patient ID. · 前期 IDC 索引按同一集合和患者匹配放射影像与数字切片。
+- OP-TCGA-KICH-8 | Radiology ∩ RNA-seq · 放射影像 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+- OP-TCGA-KICH-9 | Radiology ∩ WSI ∩ RNA-seq · 放射影像 ∩ 病理切片 ∩ RNA-seq | Unknown · 待核 patients | ? | open | Patient-level overlap has not been established for this combination. · 未按患者核算此组合，不能用其他交集代替。
+
+### TCGA-UCS · Uterine Carcinosarcoma [OP-TCGA-UCS]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-UCS/
+
+- OP-TCGA-UCS-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 57 / 57 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UCS-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 57 / 57 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-UCS-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 57 / 57 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-UCS-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 57 / 57 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-UCS-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-UCS-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-DLBC · Lymphoid Neoplasm Diffuse Large B-cell Lymphoma [OP-TCGA-DLBC]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-DLBC/
+
+- OP-TCGA-DLBC-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 48 / 58 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-DLBC-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 44 / 58 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-DLBC-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 48 / 58 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-DLBC-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 48 / 58 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-DLBC-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-DLBC-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### TCGA-CHOL · Cholangiocarcinoma [OP-TCGA-CHOL]
+
+https://oncomodal.pages.dev/datasets/OP-TCGA-CHOL/
+
+- OP-TCGA-CHOL-1 | Any WSI ∩ RNA-seq · 任一病理切片 ∩ RNA-seq | 36 / 51 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-CHOL-2 | FFPE diagnostic WSI ∩ RNA-seq · FFPE 诊断切片 ∩ RNA-seq | 36 / 51 patients | A | open | Diagnostic subset from the prior audit. Confirm preparation against source metadata. · 按前期审查保留诊断切片口径，制备方式以源库标注为准。
+- OP-TCGA-CHOL-3 | WSI ∩ any molecular omics · 病理切片 ∩ 任一分子组学 | 51 / 51 patients | A | open | At least one of RNA quantification, masked somatic mutation files (MAF) or methylation. · RNA 定量、掩蔽体细胞突变文件（MAF）、甲基化三者至少一项。
+- OP-TCGA-CHOL-4 | WSI ∩ pathology report · 病理切片 ∩ 病理报告 | 51 / 51 patients | A | open | Open GDC files intersected by case ID. Same specimen and time point are not required. · GDC 开放文件按病例标识取交集。未限制相同标本或时间点。
+- OP-TCGA-CHOL-5 | WSI ∩ MAF · 病理切片 ∩ MAF | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+- OP-TCGA-CHOL-6 | WSI ∩ methylation · 病理切片 ∩ 甲基化 | Unknown · 待核 patients | ? | open | Only the single-modality count was reported. · 仅有该组学的单模态病例数，未单列交集。
+
+### NLST (NCI National Lung Screening Trial) · Lung Cancer [OP-B1-001]
+
+https://oncomodal.pages.dev/datasets/OP-B1-001/
+
+- OP-B1-001-1 | Screening CT ∩ pathology slides · 筛查 CT ∩ 病理切片 | 296 / 452 patients | A | open | IDC CT and SM IDs were matched against the slide cohort. Timing can differ between screening and resection. Confirm WSI versus TMA. · 按 IDC 病例标识匹配 CT 和 SM，以切片端为分母。时间可能跨越筛查与切除，切片是全片还是组织芯片待核。
+
+### CMB (Cancer Moonshot Biobank, 9 Cancers) · Lung, Myeloma, CRC, Melanoma, Prostate, Breast, Ovarian, AML, Gastroesophageal [OP-B1-002]
+
+https://oncomodal.pages.dev/datasets/OP-B1-002/
+
+- OP-B1-002-1 | Radiology ∩ pathology slides · 放射影像 ∩ 病理切片 | 224 patients | A | open | Radiology and SM were linked by collection and patient ID. Modality and timing vary. Omics are controlled. · 按集合和患者编号匹配放射影像与 SM。检查类型和时间不统一，组学受控。
+- OP-B1-002-2 | Lung cancer · radiology ∩ slides · 肺癌 · 放射影像 ∩ 切片 | 70 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-3 | Hematologic cancers · radiology ∩ slides · 血液肿瘤 · 放射影像 ∩ 切片 | 53 patients | A | open | IDC participant overlap for 46 myeloma and 7 AML cases. · IDC 同一患者交集。血液肿瘤包括骨髓瘤 46 人及急性髓系白血病 7 人。
+- OP-B1-002-4 | Colorectal cancer · radiology ∩ slides · 结直肠癌 · 放射影像 ∩ 切片 | 40 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-5 | Melanoma · radiology ∩ slides · 黑色素瘤 · 放射影像 ∩ 切片 | 25 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-6 | Prostate cancer · radiology ∩ slides · 前列腺癌 · 放射影像 ∩ 切片 | 12 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-7 | Breast cancer · radiology ∩ slides · 乳腺癌 · 放射影像 ∩ 切片 | 10 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-8 | Ovarian cancer · radiology ∩ slides · 卵巢癌 · 放射影像 ∩ 切片 | 8 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-9 | Gastroesophageal cancer, site unspecified · radiology ∩ slides · 胃食管癌（未细分） · 放射影像 ∩ 切片 | 6 patients | A | open | IDC collection subgroup. Separate radiology modalities were not counted. · 按 IDC 癌种集合分组，放射影像类型未细分。
+- OP-B1-002-10 | Myeloma · radiology ∩ slides · 多发性骨髓瘤 · 放射影像 ∩ 切片 | 46 patients | A | open | Included in the 53 hematologic cases. · 已包含在血液肿瘤 53 人中。
+- OP-B1-002-11 | Acute myeloid leukemia · radiology ∩ slides · 急性髓系白血病 · 放射影像 ∩ 切片 | 7 patients | A | open | Included in the 53 hematologic cases. · 已包含在血液肿瘤 53 人中。
+
+### Brain-Mets-Lung-MRI-Path-Segs · Brain Metastases (Primary Lung Cancer) [OP-B1-003]
+
+https://oncomodal.pages.dev/datasets/OP-B1-003/
+
+- OP-B1-003-1 | Preoperative MRI ∩ FFPE slides · 术前 MRI ∩ FFPE 病理切片 | 103 / 103 patients | A | open | Resections of lung cancer brain metastases were deduplicated by patient. Eight had two resections. MRI is skull-stripped. · 肺癌脑转移切除病例按患者去重。8 人各有 2 次切除，使用去颅骨的 MRI。
+
+### CHIMERA Task 1 (Prostate Cancer) · Prostate Cancer [OP-B1-004]
+
+https://oncomodal.pages.dev/datasets/OP-B1-004/
+
+- OP-B1-004-1 | Preoperative mpMRI ∩ postoperative WSI · 术前多参数 MRI ∩ 术后病理切片 | 95 / 95 patients | A | open | MRI, slides and clinical JSON were matched by training case directory. Check completeness of follow-up and biochemical recurrence fields. · 公开训练集的影像、切片和临床 JSON 按病例目录匹配。临床文件有随访和生化复发字段，需查完整度。
+
+### UPENN-GBM (MRI + WSI subset) · Glioblastoma (GBM) [OP-B1-005]
+
+https://oncomodal.pages.dev/datasets/OP-B1-005/
+
+- OP-B1-005-1 | mpMRI ∩ WSI · 多参数 MRI ∩ 病理切片 | 34 / 630 patients | C | open | TCIA lists 630 MRI participants and 71 slides from 34 people. A mapping table is available. IDs need independent recomputation. · TCIA 影像 630 人，病理切片 34 人、71 张。已提供映射表，逐例交集待复算。
+
+### Prostate Fused-MRI-Pathology [Appendix n<20] · Prostate Cancer [OP-B1-APP1]
+
+https://oncomodal.pages.dev/datasets/OP-B1-APP1/
+
+- OP-B1-APP1-1 | mpMRI ∩ reconstructed whole-mount slides · 多参数 MRI ∩ 重建病理切片 | 16 / 28 patients | C | open | TCIA reports reconstructed whole-mount slides for 16 of 28 MRI participants. Original registration transforms are unavailable. · TCIA 报告 28 名影像病例中 16 名有数字重建的大切片，原始配准变换不可用。
+
+### Lung-Fused-CT-Pathology [Appendix n<20] · Lung Adenocarcinoma [OP-B1-APP2]
+
+https://oncomodal.pages.dev/datasets/OP-B1-APP2/
+
+- OP-B1-APP2-1 | Chest CT ∩ annotated WSI · 胸部 CT ∩ 标注病理切片 | 6 / 6 patients | C | open | TCIA lists six cases each for CT, segmentations and slides. Small-sample appendix. Confirm the ID intersection independently. · TCIA 所列 CT、分割和切片各 6 人。小样本附录，独立编号交集待复核。
+
+### FDG-PET-CT-Lesions (AutoPET) · Lymphoma, Melanoma, Lung Cancer (+ Controls) [OP-B2-009]
+
+https://oncomodal.pages.dev/datasets/OP-B2-009/
+
+- OP-B2-009-1 | CT ∩ PET | 900 / 900 patients | A | open | The 1,014 paired studies from 900 participants comprise 188 melanoma, 168 lung cancer, 145 lymphoma and 513 negative examinations. The defaced and restricted releases cover the same cohort. · TCIA 记录 900 人、1,014 次 PET/CT 检查。挑战赛论文按检查划分为黑色素瘤 188、肺癌 168、淋巴瘤 145、未见 FDG 高摄取肿瘤病灶 513。公开去面部信息版与受控原版来自同一批检查。
+
+### Prostate-MRI-US-Biopsy · Prostate Cancer [OP-B2-001]
+
+https://oncomodal.pages.dev/datasets/OP-B2-001/
+
+- OP-B2-001-1 | MRI ∩ transrectal ultrasound · MRI ∩ 经直肠超声 | 842 / 1151 patients | A | open | Of 1,151 ultrasound participants, 842 also had MRI. Verify biopsy coordinates separately. · 公开影像序列中，超声 1,151 人，MRI 842 人。两者交集为 842 人，活检坐标需另外核对。
+
+### ENHANCE.PET 1.6k (Net New Cohort) · Lung, Lymphoma, Melanoma, Head-Neck, GU (+ Controls) [OP-B2-010]
+
+https://oncomodal.pages.dev/datasets/OP-B2-010/
+
+- OP-B2-010-1 | CT ∩ PET · additional scans · CT ∩ PET · 去重净增 | 669 scans | C | pending | Table 2 lists 1,014 AutoPET, 199 Careggi, 384 Leipzig and 86 UC Davis scans. The latter three total 669 scans before patient-level deduplication. The mirror requires login and acceptance of its terms. · ENHANCE.PET 论文表 2 列出 1,683 次检查，含 AutoPET 1,014 次。其余来自 Careggi 199 次、莱比锡 384 次和加州大学戴维斯分校 86 次，合计 669 次。该数只扣除了已知的 AutoPET 来源，未逐人去重。
+
+### PSMA-PET-CT-Lesions · Prostate Cancer [OP-B2-011]
+
+https://oncomodal.pages.dev/datasets/OP-B2-011/
+
+- OP-B2-011-1 | CT ∩ PET | 378 / 378 patients | A | open | Hybrid PSMA PET/CT counted per participant. Repeated studies were collapsed. · 按患者统计一体化 PSMA PET/CT，同一人的重复检查只计一次。
+
+### SynthRAD2023 (Task 1: Paired Real MRI + Real CT) · Brain & Pelvic Radiotherapy Cohort (Neuro-Onc / Prostate / Rectum / Cervix) [OP-B2-003]
+
+https://oncomodal.pages.dev/datasets/OP-B2-003/
+
+- OP-B2-003-1 | Planning CT ∩ MRI · 放疗计划 CT ∩ MRI | 360 / 360 patients | A | open | Each training folder contains real CT and MRI, with 180 brain and 180 pelvic cases. Validation lacks CT. Individual diagnoses are unconfirmed. · 训练集压缩包内真实 CT 与 MRI 齐备，脑部与盆腔各 180。验证集无 CT，个体恶性诊断待核。
+- OP-B2-003-2 | Brain radiotherapy · CT ∩ MRI · 脑部放疗 · CT ∩ MRI | 180 / 180 patients | A | open | Based on treatment site. Malignancy was not confirmed case by case. · 仅按放疗部位统计，未逐例证实恶性肿瘤。
+- OP-B2-003-pelvis | Pelvis · CT × MRI · 盆腔 · CT × MRI | 180 / 180 patients | A | open | Matched nonempty CT and MRI entries in each training case directory. Diagnosis scope unresolved. · 按训练归档中同一病例目录的非空 CT 和 MRI 文件配对。诊断范围待核。
+
+### ACRIN-NSCLC-FDG-PET · NSCLC (Lung) [OP-B2-012]
+
+https://oncomodal.pages.dev/datasets/OP-B2-012/
+
+- OP-B2-012-1 | CT ∩ PET | 241 / 242 patients | A | open | The public series index matched PET for 241 of 242 participants with CT. · 公开影像序列中 CT 242 人、PET 241 人，均按患者编号核对。
+- OP-B2-012-ct-mri | CT × MRI | 5 / 242 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+- OP-B2-012-mri-pet | MRI × PET | 5 / 242 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+- OP-B2-012-ct-mri-pet | CT × MRI × PET | 5 / 242 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+
+### Lung-PET-CT-Dx · Lung Cancer [OP-B2-013]
+
+https://oncomodal.pages.dev/datasets/OP-B2-013/
+
+- OP-B2-013-1 | CT ∩ PET | 133 / 355 patients | A | open | TCIA participant IDs linked 133 PET cases to 355 CT cases. · 按 TCIA 患者标识匹配。CT 355 人，PET 133 人，两者交集 133 人。
+
+### ReMIND (Brain Resection Multimodal Imaging) · Brain Tumors (Glioma / Metastases) [OP-B2-002]
+
+https://oncomodal.pages.dev/datasets/OP-B2-002/
+
+- OP-B2-002-1 | MRI ∩ intraoperative ultrasound · MRI ∩ 术中超声 | 114 / 114 patients | A | open | Participant IDs matched in the public imaging index. MRI is defaced. Distinguish preoperative and intraoperative timing. · 公开影像按患者标识核对。MRI 经去面部处理，术前与术中时间点须区分。
+
+### EAY131 (NCI-MATCH) · Pan-Cancer (Precision Oncology) [OP-B2-014]
+
+https://oncomodal.pages.dev/datasets/OP-B2-014/
+
+- OP-B2-014-1 | At least two radiology modalities · 至少两种放射模态 | 94 / 2813 patients | A | open | The 2,813 participants are from the unmatched screening cohort. The existing 94-person subset has at least two radiology modalities. Cancer-specific intersections and imaging–genomics pairing remain unverified. · TCIA 和 IDC 描述的是未进入遗传学治疗子研究的同一 NCI-MATCH 影像队列，共 2,813 人。现有数据中 94 人具备至少两类影像。影像组合同一人可重复，项目列出的癌种不能推作 94 人内的癌种分布。
+- OP-B2-014-2 | CT ∩ PET | 73 / 2813 patients | A | open | Participant overlap of public CT and PET series. · 公开 CT、PET 序列的患者交集。
+- OP-B2-014-3 | CT ∩ MRI | 19 / 2813 patients | A | open | Participant overlap of public CT and MRI series. · 公开 CT、MRI 序列的患者交集。
+- OP-B2-014-mri-pet | MRI × PET | 2 / 2813 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+- OP-B2-014-ct-mri-pet | CT × MRI × PET | 1 / 2813 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+
+### RIDER Lung PET-CT · Lung Cancer [OP-B2-015]
+
+https://oncomodal.pages.dev/datasets/OP-B2-015/
+
+- OP-B2-015-1 | CT ∩ PET | 93 / 243 patients | A | open | 220 with CT and 116 with PET yielded 93 matches. Confirm repeat scan timing separately. · CT 220 人、PET 116 人，两者交集 93 人。重测时间点需另核。
+
+### ACRIN-FLT-Breast · Breast Cancer [OP-B2-016]
+
+https://oncomodal.pages.dev/datasets/OP-B2-016/
+
+- OP-B2-016-1 | CT ∩ PET | 80 / 83 patients | A | open | The public series index linked CT to 80 of 83 participants with FLT-PET. · 公开影像中 FLT-PET 83 人，CT 80 人，两者交集 80 人。
+
+### Soft-tissue-Sarcoma (PET + CT + MRI) · Soft-Tissue Sarcoma [OP-B2-005]
+
+https://oncomodal.pages.dev/datasets/OP-B2-005/
+
+- OP-B2-005-1 | CT ∩ MRI ∩ PET | 51 / 51 patients | A | open | All 51 participants had all three imaging modalities in the public series index. · 公开影像序列按患者求三者交集，51 人均具备三种影像。
+
+### Germinoma MRI/CT · Intracranial Germinoma [OP-B2-006]
+
+https://oncomodal.pages.dev/datasets/OP-B2-006/
+
+- OP-B2-006-1 | CT ∩ MRI | 48 / 65 patients | A | open | Archive case IDs yielded 63 CT and 50 MRI participants, with 65 unique participants across either modality. · 按两个压缩包的病例编号核对，CT 63 人、MRI 50 人，至少一种影像 65 人。
+
+### QIN-BREAST · Breast Cancer [OP-B2-007]
+
+https://oncomodal.pages.dev/datasets/OP-B2-007/
+
+- OP-B2-007-1 | CT ∩ PET | 43 / 68 patients | A | open | TCIA lists the same 43 participants for CT and PET. · TCIA 公开层 CT 43 人、PET 43 人，两者在患者层面重合。
+- OP-B2-007-2 | MRI ∩ PET | 16 / 68 patients | A | open | Of 41 participants with MRI, 16 also had PET. · MRI 41 人，其中 16 人亦有 PET。
+- OP-B2-007-ct-mri | CT × MRI | 16 / 68 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+- OP-B2-007-ct-mri-pet | CT × MRI × PET | 16 / 68 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+
+### HaN-Seg (Head & Neck Paired CT + MRI) · Head & Neck Radiotherapy Cohort [OP-B2-004]
+
+https://oncomodal.pages.dev/datasets/OP-B2-004/
+
+- OP-B2-004-1 | Planning CT ∩ T1 MRI · 放疗计划 CT ∩ T1 MRI | 42 / 42 patients | A | open | NRRD files were matched within public training folders. Diagnoses are unavailable. Check conflicting license descriptions in the archive and README. · 逐训练目录核对 NRRD 文件。未公开逐例诊断。存档与 README 对许可的描述有差异，使用前核对。
+
+### Anti-PD-1_Lung · NSCLC (Immunotherapy) [OP-B2-017]
+
+https://oncomodal.pages.dev/datasets/OP-B2-017/
+
+- OP-B2-017-1 | CT ∩ PET | 32 / 46 patients | A | open | Of 46 CT participants, 32 matched PET by TCIA ID. Verify response completeness separately. · 以 TCIA 患者编号匹配 46 名 CT 病例与 32 名 PET 病例，尚需另核疗效字段。
+
+### CC-Tumor-Heterogeneity · Cervical cancer [OP-B2-008]
+
+https://oncomodal.pages.dev/datasets/OP-B2-008/
+
+- OP-B2-008-1 | MRI ∩ PET | 23 / 23 patients | A | open | All 23 participants had cervical cancer with MRI and PET. · TCIA 的 23 名宫颈癌患者均有 MRI 和 PET。
+- OP-B2-008-2 | CT ∩ MRI | 22 / 23 patients | A | open | 22 of the 23 participants had CT and all had MRI. · 23 人中 22 人有 CT，且均有 MRI。
+- OP-B2-008-ct-pet | CT × PET | 22 / 23 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+- OP-B2-008-ct-mri-pet | CT × MRI × PET | 22 / 23 patients | A | open | Series intersected by participant within the collection. Study, date and body site may differ. · 按同一 TCIA 集合内的患者编号取序列交集，未限定同一检查或解剖部位。
+
+### HANCOCK (Head and Neck Cancer) · Head & Neck Squamous Cell Carcinoma (HNSCC) [OP-C-001]
+
+https://oncomodal.pages.dev/datasets/OP-C-001/
+
+- OP-C-001-1 | WSI ∩ surgical reports or histories · 病理切片 ∩ 手术记录或病史 | Unknown · 待核 patients | C | open | Primary tumour slides were reported for 701 of 763 patients. Figure 1F describes 742 reports in a stage analysis. The patient-level slide intersection with operative notes or histories remains unknown. · HANCOCK 共 763 人。论文报告 701 人有原发肿瘤切片，图 1F 对 742 份手术记录按分期统计。TCIA 说明手术患者有手术记录，尚无可复核的 WSI 与手术记录或病史的患者交集。德英文本为同一内容的两个版本。
+
+### PETWB-REP · 18 Cancers (Lung, Liver, Cervical, Renal, Pancreatic, CRC, Lymphoma, Ovarian, Breast, NPC, Prostate, etc.) [OP-C-002]
+
+https://oncomodal.pages.dev/datasets/OP-C-002/
+
+- OP-C-002-1 | CT ∩ PET ∩ English reports · CT ∩ PET ∩ 英文报告 | 490 / 490 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-2 | Lung cancer · CT ∩ PET ∩ English reports · 肺癌 · CT ∩ PET ∩ 英文报告 | 167 / 167 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-3 | Hepatobiliary (76 liver, 7 bile duct, 6 gallbladder) · CT ∩ PET ∩ English reports · 肝胆（肝 76、胆管 7、胆囊 6） · CT ∩ PET ∩ 英文报告 | 89 / 89 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-4 | Cervical cancer · CT ∩ PET ∩ English reports · 宫颈癌 · CT ∩ PET ∩ 英文报告 | 37 / 37 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-5 | Kidney cancer · CT ∩ PET ∩ English reports · 肾癌 · CT ∩ PET ∩ 英文报告 | 30 / 30 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-6 | Colorectal (21 colon, 7 rectal) · CT ∩ PET ∩ English reports · 结直肠（结肠 21、直肠 7） · CT ∩ PET ∩ 英文报告 | 28 / 28 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-7 | Pancreatic cancer · CT ∩ PET ∩ English reports · 胰腺癌 · CT ∩ PET ∩ 英文报告 | 27 / 27 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-8 | Lymphoma · CT ∩ PET ∩ English reports · 淋巴瘤 · CT ∩ PET ∩ 英文报告 | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-9 | Ovarian cancer · CT ∩ PET ∩ English reports · 卵巢癌 · CT ∩ PET ∩ 英文报告 | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-10 | Breast cancer · CT ∩ PET ∩ English reports · 乳腺癌 · CT ∩ PET ∩ 英文报告 | 17 / 17 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-11 | Nasopharyngeal carcinoma · CT ∩ PET ∩ English reports · 鼻咽癌 · CT ∩ PET ∩ 英文报告 | 13 / 13 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-12 | Prostate cancer · CT ∩ PET ∩ English reports · 前列腺癌 · CT ∩ PET ∩ 英文报告 | 12 / 12 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-13 | Stomach cancer · CT ∩ PET ∩ English reports · 胃癌 · CT ∩ PET ∩ 英文报告 | 11 / 11 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-14 | Esophageal cancer, histology unconfirmed · CT ∩ PET ∩ English reports · 食管癌（组织学待核） · CT ∩ PET ∩ 英文报告 | 10 / 10 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-15 | Glioma · CT ∩ PET ∩ English reports · 胶质瘤 · CT ∩ PET ∩ 英文报告 | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-16 | Bladder cancer · CT ∩ PET ∩ English reports · 膀胱癌 · CT ∩ PET ∩ 英文报告 | 6 / 6 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-17 | Liver cancer · CT ∩ PET ∩ English reports · 肝癌 · CT ∩ PET ∩ 英文报告 | 76 / 76 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-18 | Bile duct cancer · CT ∩ PET ∩ English reports · 胆管癌 · CT ∩ PET ∩ 英文报告 | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-19 | Gallbladder cancer · CT ∩ PET ∩ English reports · 胆囊癌 · CT ∩ PET ∩ 英文报告 | 6 / 6 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-20 | Colon cancer · CT ∩ PET ∩ English reports · 结肠癌 · CT ∩ PET ∩ 英文报告 | 21 / 21 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-21 | Rectal cancer · CT ∩ PET ∩ English reports · 直肠癌 · CT ∩ PET ∩ 英文报告 | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-22 | Cervical cancer · CT ∩ PET ∩ English reports · 宫颈癌 · CT ∩ PET ∩ 英文报告 | 37 / 37 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-23 | Nasopharyngeal carcinoma · CT ∩ PET ∩ English reports · 鼻咽癌 · CT ∩ PET ∩ 英文报告 | 13 / 13 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-24 | Lymphoma · CT ∩ PET ∩ English reports · 淋巴瘤 · CT ∩ PET ∩ 英文报告 | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-25 | Glioma · CT ∩ PET ∩ English reports · 胶质瘤 · CT ∩ PET ∩ 英文报告 | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. English report descriptions and diagnoses were nonempty. Other languages not rechecked. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。另核实英文影像描述和诊断非空，未复算其他语言。
+- OP-C-002-26 | CT ∩ PET | 490 / 490 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-27 | Lung cancer · CT ∩ PET · 肺癌 · CT ∩ PET | 167 / 167 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-28 | Hepatobiliary (76 liver, 7 bile duct, 6 gallbladder) · CT ∩ PET · 肝胆（肝 76、胆管 7、胆囊 6） · CT ∩ PET | 89 / 89 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-29 | Cervical cancer · CT ∩ PET · 宫颈癌 · CT ∩ PET | 37 / 37 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-30 | Kidney cancer · CT ∩ PET · 肾癌 · CT ∩ PET | 30 / 30 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-31 | Colorectal (21 colon, 7 rectal) · CT ∩ PET · 结直肠（结肠 21、直肠 7） · CT ∩ PET | 28 / 28 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-32 | Pancreatic cancer · CT ∩ PET · 胰腺癌 · CT ∩ PET | 27 / 27 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-33 | Lymphoma · CT ∩ PET · 淋巴瘤 · CT ∩ PET | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-34 | Ovarian cancer · CT ∩ PET · 卵巢癌 · CT ∩ PET | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-35 | Breast cancer · CT ∩ PET · 乳腺癌 · CT ∩ PET | 17 / 17 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-36 | Nasopharyngeal carcinoma · CT ∩ PET · 鼻咽癌 · CT ∩ PET | 13 / 13 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-37 | Prostate cancer · CT ∩ PET · 前列腺癌 · CT ∩ PET | 12 / 12 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-38 | Stomach cancer · CT ∩ PET · 胃癌 · CT ∩ PET | 11 / 11 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-39 | Esophageal cancer, histology unconfirmed · CT ∩ PET · 食管癌（组织学待核） · CT ∩ PET | 10 / 10 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-40 | Glioma · CT ∩ PET · 胶质瘤 · CT ∩ PET | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-41 | Bladder cancer · CT ∩ PET · 膀胱癌 · CT ∩ PET | 6 / 6 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-42 | Liver cancer · CT ∩ PET · 肝癌 · CT ∩ PET | 76 / 76 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-43 | Bile duct cancer · CT ∩ PET · 胆管癌 · CT ∩ PET | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-44 | Gallbladder cancer · CT ∩ PET · 胆囊癌 · CT ∩ PET | 6 / 6 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-45 | Colon cancer · CT ∩ PET · 结肠癌 · CT ∩ PET | 21 / 21 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-46 | Rectal cancer · CT ∩ PET · 直肠癌 · CT ∩ PET | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-47 | Cervical cancer · CT ∩ PET · 宫颈癌 · CT ∩ PET | 37 / 37 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-48 | Nasopharyngeal carcinoma · CT ∩ PET · 鼻咽癌 · CT ∩ PET | 13 / 13 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-49 | Lymphoma · CT ∩ PET · 淋巴瘤 · CT ∩ PET | 18 / 18 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+- OP-C-002-50 | Glioma · CT ∩ PET · 胶质瘤 · CT ∩ PET | 7 / 7 patients | A | open | Matched CT and PET within a BIDS session and checked disease metadata. · 按 BIDS 病例及检查编号核实 CT、PET 和癌种元数据。
+
+### Glioma Pre/Postop MRI-CT + Reports · Glioma [OP-C-003]
+
+https://oncomodal.pages.dev/datasets/OP-C-003/
+
+- OP-C-003-1 | CT ∩ MRI ∩ Chinese MRI report · CT ∩ MRI ∩ 中文 MRI 报告 | 57 / 63 patients | A | open | Cases were linked across image and text tables. Some sequences have 12–31 slices. Check volume completeness before modelling. · 以影像清单和文本表的病例编号取交集。部分序列仅 12–31 层，建模前需核查完整度。
+- OP-C-003-2 | CT ∩ MRI · any time · CT ∩ MRI · 任一时间 | 59 / 63 patients | A | open | Matched within participant without restricting pre- or postoperative timing. · 不限制术前或术后，在同一人内匹配。
+- OP-C-003-3 | Preoperative CT ∩ preoperative MRI · 术前 CT ∩ 术前 MRI | 38 / 63 patients | A | open | Both modalities were acquired before surgery. · 两种影像都要求术前采集。
+
+### TCGA-Reports (OCR Pathology Reports + GDC WSI) · Pan-Cancer (32 TCGA Cancers) [OP-C-TCGA]
+
+https://oncomodal.pages.dev/datasets/OP-C-TCGA/
+
+- OP-C-TCGA-1 | WSI ∩ OCR pathology report · 病理切片 ∩ OCR 病理报告 | Unknown · 待核 patients | C | open | TITAN used the 9,523-report OCR corpus to create 10,108 primary FFPE slide–report pairs by matching diagnoses. The number of distinct paired patients and public access to the derived mapping remain unverified. · Mendeley 的 9,523 份 OCR 报告覆盖 32 个组织或癌种。TITAN 从该语料构建了 10,108 对原发肿瘤 FFPE 全切片与切片级报告，采用诊断文本匹配。患者级交集及衍生映射的公开可得性均待核。与 GDC 原始 PDF、TCGA 癌种矩阵不得重复相加。
+
+### UPMC-HNC / HOPE · 头颈癌 [OP-D-M05]
+
+https://oncomodal.pages.dev/datasets/OP-D-M05/
+
+- OP-D-M05-1 | H&E regions × CODEX protein labels · H&E 区域图 × CODEX 蛋白标签 | 81 patients | C | open | The acquisition and region fields matched 308 rows. Excluding 25 missing H&E entries left 283 image names. Maps and labels were checked, pixels and protein values were not. Linked preprint. · 按采集与区域字段匹配 308 行，剔除缺少 H&E 的 25 行后剩 283 个图像名。仅核映射与标签表，未核图像像素或蛋白值。关联预印本。
+
+### Orion-CRC · colorectal cancer · Orion-CRC（Lin 等，2023） · 结直肠癌 [OP-D-M01]
+
+https://oncomodal.pages.dev/datasets/OP-D-M01/
+
+- OP-D-M01-1 | Same-slide H&E × Orion spatial proteins · 同切片 H&E × Orion 空间蛋白 | 41 slides | C | open | All 41 directories match across the two release tables. One person contributed two slides. S3 objects were not checked. spora and MIPHEI-ViT reuse the material. · 两端文件表中 41 个目录逐行匹配，其中一人有两张切片。未实读 S3 对象。spora 和 MIPHEI-ViT 重复收录同批材料。
+
+### van der Leij · breast TLS / HEV · van der Leij 乳腺 TLS / HEV（2026） · 乳腺癌及淋巴结 [OP-D-S15]
+
+https://oncomodal.pages.dev/datasets/OP-D-S15/
+
+- OP-D-S15-1 | H&E previews and annotations × Visium and Xenium · H&E 预览及标注 × Visium 和 Xenium | Unknown · 待核 samples | D | controlled | The indexed Zenodo record restricts files. Zenodo and EGA report 39 and 40 Visium items respectively, with six and seven lymph nodes. Processed counts alone do not establish image availability. · Zenodo 索引显示元数据公开、文件受限。Zenodo 与 EGA 对 Visium 分别记载 39 和 40 份，淋巴结数分别为 6 和 7。EGA 原始读段受控，处理后计数的公开记录无法确认每份图像配对。
+
+### Wu · hepatocellular carcinoma immunotherapy · Wu HCC 免疫治疗（预印本） · 肝细胞癌 [OP-D-S14]
+
+https://oncomodal.pages.dev/datasets/OP-D-S14/
+
+- OP-D-S14-1 | H&E and CODEX × Visium · H&E、CODEX × Visium | Unknown · 待核 unknown | D | open | Of 48 CODEX fields, 36 are registered to H&E. The common fields across these data and 22 Visium specimens remain unresolved. · 仓储 v2 载有 48 个 CODEX 视野，其中 36 个已与 H&E 配准。另有 22 份 Visium 样本。三者共同覆盖的具体视野未列明，保留已有双模态证据。
+- OP-D-S14-2 | H&E ∩ CODEX | 36 / 48 regions | C | open | Zenodo v2 lists 36 H&E-registered fields out of 48 CODEX fields. This does not establish a Visium or patient intersection. · Zenodo v2 列出 48 个 CODEX 视野，其中 36 个配准了 H&E。未据此推断 Visium 或患者交集。
+
+### SIFS · glioblastoma · SIFS · GBM（Mohammed 等，2026） · 胶质母细胞瘤 [OP-D-M03]
+
+https://oncomodal.pages.dev/datasets/OP-D-M03/
+
+- OP-D-M03-1 | H&E and brightfield images × MALDI imaging · H&E、明场图 × MALDI 质谱 | 29 / 29 sections | C | open | The study reports 29 MSI sections from 18 tissue specimens. Each acquisition has corresponding histology, brightfield imaging and registration data. Serial sections can share histology. · 18 份组织制备 29 个质谱测量切片。作者说明各组有对应 H&E、明场图、MSI 和配准参数。按质谱测量切片计，H&E 可由连续切片提供。
+
+### EWS · Ewing sarcoma · EWS · 骨肿瘤空间分析 · 尤文肉瘤 [OP-D-Z48]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z48/
+
+- OP-D-Z48-1 | Tissue previews × raw Visium counts · 组织预览图 × Visium 原始计数 | 16 regions | C | open | Raw counts, image previews and coordinate lists share 16 prefixes. Stain and patient count remain unverified. · 原始计数、预览图与坐标清单有 16 个相同前缀。染色方式和患者人数未核实。
+
+### GBM · neural phenotype · GBM 神经表型 ST（2024） · 胶质母细胞瘤 [OP-D-S08]
+
+https://oncomodal.pages.dev/datasets/OP-D-S08/
+
+- OP-D-S08-1 | H&E tissue images × Visium · H&E 组织图 × Visium | Unknown · 待核 objects | D | open | The 13 indexed objects have both spot and H&E flags. Archive contents, patient count and cohort overlap remain unverified. · Zenodo 列出 13 个压缩包。二级索引的 13 个对象同时标注空间点位和 H&E，均处于待复核状态。缺少包内图像和矩阵的逐项映射，患者人数及队列重叠仍待核。
+
+### Greenwald · spatial glioma atlas · Greenwald 胶质瘤空间图谱 · 胶质瘤 [OP-D-Z64]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z64/
+
+- OP-D-Z64-1 | H&E and Visium × CODEX (near-adjacent sections in the registration subset) · H&E、Visium × CODEX（近邻切片配准子集） | 10 samples | C | open | The STalign methods describe five samples aligned in the first pass and five further samples requiring refinement. This counts ten sample pairs with Visium H&E and near-adjacent CODEX, restricted to the registration analysis. · 论文 STalign 配准方法记载 5 份样本经初步配准即达到要求，另 5 份进行二次配准。该子集共 10 份，以 Visium 的 H&E 为目标图，CODEX 取自近邻切片。完整 CODEX 支线的 12 份未全部计入。
+
+### ST-CRC-CMS · colorectal cancer · ST-CRC-CMS Colorectal Cancer · Colorectal Cancer [OP-D-003]
+
+https://oncomodal.pages.dev/datasets/OP-D-003/
+
+- OP-D-003-1 | Registered tissue images × Visium expression · 配准组织图 × Visium 表达矩阵 | 14 / 14 sections | C | open | The authors describe paired histology and processed counts for 14 sections from seven patients, with two serial replicates each. Four raw slide scans cover the sections. · 7 位患者各有 2 个连续技术重复切片。仓储列出 14 个含组织图与表达矩阵的 Space Ranger 包。按切片计，原始扫描图仅 4 张。
+
+### InSpIRe · colorectal liver metastases · InSpIRe · CRLM（2026） · 结直肠癌肝转移 [OP-D-M02]
+
+https://oncomodal.pages.dev/datasets/OP-D-M02/
+
+- OP-D-M02-1 | Adjacent H&E and same-section MIR × MALDI imaging · 邻片 H&E、同片中红外图 × MALDI 质谱 | 12 / 12 samples | C | open | All 12 colorectal liver metastasis specimens have H&E on an adjacent section and infrared and MALDI imaging on the same section. The count is by specimen. · 仓储明确 12 份结直肠癌肝转移标本均有 H&E、红外和 MALDI 质谱。H&E 来自邻片，红外与质谱来自同一切片。
+
+### Zhu · BSW triple-negative breast cancer · Zhu BSW-TNBC（2025） · 三阴性乳腺癌 [OP-D-S06]
+
+https://oncomodal.pages.dev/datasets/OP-D-S06/
+
+- OP-D-S06-1 | H&E × Visium expression · H&E × Visium 表达 | Unknown · 待核 patients | D | open | Expression, H&E and spot coordinates are described by sample. Archive contents remain unchecked. External data and Georgia validation materials are excluded. · 仓储对 BSW 队列标示 10 人，论文报告 Visium 分析纳入 9 人。无法确定公开 H&E 与表达文件实际覆盖的患者交集。
+
+### Whitfield · rhabdomyosarcoma · Whitfield RMS（2026） · 横纹肌肉瘤 [OP-D-K04]
+
+https://oncomodal.pages.dev/datasets/OP-D-K04/
+
+- OP-D-K04-1 | Post-assay H&E × Xenium 5K · 检测后 H&E × Xenium 5K | Unknown · 待核 samples | D | open | The 2026 release adds tissue images. Scan locations need matching to the nine Xenium packages. The older release is not counted separately. · 论文描述 9 份 Xenium 标本和检测后 H&E 染色流程。新版仓储有 2 组扫描图与 9 个分析包，按文件名可直接对应 8 组，另一组待核。
+
+### PDAC · vascular niche · PDAC vascular niche（2024） · 胰腺导管腺癌 [OP-D-S22]
+
+https://oncomodal.pages.dev/datasets/OP-D-S22/
+
+- OP-D-S22-1 | H&E × IMC targeted proteins (patients) · H&E × IMC 靶向蛋白（病例级） | 9 / 9 patients | C | open | The study acquired IMC for nine PDAC patients and the repository specifies H&E scans for each case. Of 35 acquired regions, 34 entered analysis. Individual region correspondence remains unchecked. · 论文报告 9 名胰腺导管腺癌患者均完成 IMC，仓储说明逐例提供 H&E 扫描。采集的 35 个区域中有 34 个进入分析，尚未逐区核对影像。
+
+### HER2-ST · breast cancer · HER2-ST Breast Cancer · HER2+ Breast Cancer [OP-D-002]
+
+https://oncomodal.pages.dev/datasets/OP-D-002/
+
+- OP-D-002-1 | H&E images × spatial expression and coordinates · H&E 图像 × 空间表达矩阵及坐标 | 36 slides | A | open | All 36 slide keys matched across matrix, image and coordinate lists. The spot check covered 4 slides and 1,230 in-bounds expression spots. Raw sequencing is controlled. · 作者仓库中 36 个矩阵、图像及位置表的切片键完全匹配。抽查 4 张切片，1,230 个表达点均落在图内。原始测序另需申请。
+
+### Zurich TLS-Visium · Zurich TLS-Visium（2025） · 肾癌、肺癌 [OP-D-S05]
+
+https://oncomodal.pages.dev/datasets/OP-D-S05/
+
+- OP-D-S05-1 | High-resolution H&E × Visium · 高分辨率 H&E × Visium | 8 / 8 samples | C | open | The Zurich series comprises three kidney and five lung tumor specimens with H&E, Visium counts and aligned coordinates. External cohorts are excluded. · 仓储列明 3 份肾癌和 5 份肺癌标本具备 H&E、Visium 矩阵和配准坐标，共 8 份。只计苏黎世原始队列。
+- OP-D-S05-Kidney | Kidney H&E × Visium · 肾癌 H&E × Visium | 3 / 3 samples | C | open | The Zurich series comprises three kidney and five lung tumor specimens with H&E, Visium counts and aligned coordinates. External cohorts are excluded. · 仓储列明 3 份肾癌和 5 份肺癌标本具备 H&E、Visium 矩阵和配准坐标，共 8 份。只计苏黎世原始队列。
+- OP-D-S05-Lung | Lung H&E × Visium · 肺癌 H&E × Visium | 5 / 5 samples | C | open | The Zurich series comprises three kidney and five lung tumor specimens with H&E, Visium counts and aligned coordinates. External cohorts are excluded. · 仓储列明 3 份肾癌和 5 份肺癌标本具备 H&E、Visium 矩阵和配准坐标，共 8 份。只计苏黎世原始队列。
+
+### BCLM · breast cancer liver metastases · BCLM Breast Cancer Liver Metastasis · Breast Cancer Liver Metastasis [OP-D-004]
+
+https://oncomodal.pages.dev/datasets/OP-D-004/
+
+- OP-D-004-1 | Tissue preview × Visium expression · 组织预览图 × Visium 表达矩阵 | Unknown · 待核 objects | D | open | All 1,869 spots in one checked group mapped to the image. Six denotes files in that group. Stain, full coverage and patient count remain unverified. · 仓储报告 8 份 Visium 标本，部分文件组可见组织预览图与矩阵。尚无完整的染色及逐标本对应证据。
+
+### Cervilla · six-cancer platform comparison · Cervilla · 六癌种平台比较 · 膀胱癌、乳腺癌、结直肠癌、肺癌、淋巴瘤、卵巢癌 [OP-D-P01]
+
+https://oncomodal.pages.dev/datasets/OP-D-P01/
+
+- OP-D-P01-visium | H&E histology × Visium v2 (CytAssist) · H&E 组织图像 × Visium v2（CytAssist） | 6 / 6 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-1 | Tissue imaging × spatial transcriptomics across platforms · 组织图像 × 多平台空间转录组 | Unknown · 待核 samples | B | open | One breast sample had a readable image, matrix header and location table with 4,738 in-bounds coordinates. Expression barcodes remain unmatched. Platforms are not separate samples. · 乳腺样本的图像、矩阵文件头和位置表可读，4,738 个坐标在图内。尚未与矩阵条码逐点核对，技术平台不重复计数。
+- OP-D-P01-Bladder | Bladder H&E × Visium v2 · 膀胱 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-Breast | Breast H&E × Visium v2 · 乳腺 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-Bowel | Colorectal H&E × Visium v2 · 结直肠 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-Lung | Lung H&E × Visium v2 · 肺 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-Heme | Hematologic / lymphoid H&E × Visium v2 · 血液与淋巴 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-Ovary | Ovary H&E × Visium v2 · 卵巢 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+- OP-D-P01-lymphoma | Lymphoma H&E × Visium v2 · 淋巴瘤 H&E × Visium v2 | 1 / 1 samples | C | open | Each of six primary tumor blocks had H&E and a serial section for Visium v2. The repository lists six CytAssist archives. Multiple platforms are counted once per specimen. Prior file checks covered one specimen. · 论文说明 6 份原发肿瘤标本均做 H&E 并取连续切片用于 Visium v2。仓储列出 6 个 CytAssist 包。多平台按原标本去重，既有单份抽查不代表全批验证。
+
+### UKF · melanoma macrophage study · UKF · TAM 研究 · 黑色素瘤 [OP-D-Z31]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z31/
+
+- OP-D-Z31-1 | Registered images × filtered Visium matrices · 组织配准图 × Visium 过滤矩阵 | 6 regions | C | open | Six filtered matrices matched image previews and coordinates by archive prefix. Unique patient count is unknown. · 按仓储清单匹配 6 套过滤矩阵、预览图和组织坐标，未核独立患者人数。
+
+### Wu · spatial breast cancer atlas · Wu 乳腺癌图谱 ST（2021） · 原发乳腺癌 [OP-D-S04]
+
+https://oncomodal.pages.dev/datasets/OP-D-S04/
+
+- OP-D-S04-1 | Annotated H&E × Visium · H&E 及标注 × Visium | 6 / 6 samples | C | open | The repository describes brightfield H&E images, annotations and Visium counts for six primary breast cancer specimens. Single-cell data are excluded. · 仓储明确 6 份原发乳腺癌标本均含 Visium 计数矩阵、明场 H&E 图和标注。单细胞数据另计。
+
+### Fei · colorectal cancer chemoradiotherapy · Fei 放化疗 CRC-ST（2024） · 结直肠癌 [OP-D-S09]
+
+https://oncomodal.pages.dev/datasets/OP-D-S09/
+
+- OP-D-S09-1 | H&E tissue images × Visium · H&E 组织图 × Visium | Unknown · 待核 objects | D | open | Five Visium objects carry spot and H&E flags in the secondary index. Archive-level correspondence remains unverified. Stereo-seq is excluded. · Zenodo 区分 Visium 与 Stereo-seq 两条支线。二级索引中 5 个 Visium 对象同时标注空间点位和 H&E，缺少仓储内逐对象对应表。
+
+### Ståhl · breast cancer spatial transcriptomics · Ståhl 乳腺癌 ST（2016） · 乳腺癌 [OP-D-S03]
+
+https://oncomodal.pages.dev/datasets/OP-D-S03/
+
+- OP-D-S03-1 | Breast H&E ∩ spatial expression · 乳腺癌 H&E ∩ 空间表达 | 4 sections | C | open | Four breast cancer layers have corresponding images, expression files and coordinates in the source index. Patient count is unknown. · 作者页分列 4 个乳腺癌层面的图像、空间表达与坐标。按层面计数，患者数未知。
+
+### UnumLocalia · tissue microarray · UnumLocalia 组织芯片 · 肝细胞癌 [OP-D-Z33]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z33/
+
+- OP-D-Z33-1 | H&E and COMET × Xenium (HCC core) · H&E、COMET × Xenium（肝癌组织芯） | 1 / 1 cores | C | open | The repository describes H&E, COMET, Xenium and transforms for each of four cores. Only one HCC tumor core qualifies. Registration quality is unverified. · Zenodo 说明各组织芯均含 H&E、COMET、Xenium 及变换信息。4 枚示例组织芯中仅 1 枚符合肝细胞癌肿瘤范围，配准质量未复核。
+
+### PTC-ROI · papillary thyroid carcinoma · PTC-ROI（Coelho 等，2026） · 甲状腺乳头状癌 [OP-D-M04]
+
+https://oncomodal.pages.dev/datasets/OP-D-M04/
+
+- OP-D-M04-1 | Whole-slide H&E × MALDI spatial proteins · H&E 全切片 × MALDI 空间蛋白 | 1 / 1 sections | C | open | One papillary thyroid carcinoma section has a whole-slide H&E image and MALDI data for selected regions of the same section. MSI coverage is regional. · 仓储提供 1 个甲状腺乳头状癌切片的 H&E 全片图及同片选定区域的 MALDI 质谱。质谱覆盖范围限于选定区域。
+
+### SDSC · single-case sinonasal carcinoma · SDSC 单例研究 · 鼻腔鼻窦癌 [OP-D-Z06]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z06/
+
+- OP-D-Z06-1 | Diagnostic H&E, INI1 IHC × Xenium (patient) · 诊断 H&E、INI1 免疫组化 × Xenium（病例级） | 1 / 1 patients | C | pending | One sinonasal carcinoma case has diagnostic H&E, INI1 IHC and Xenium on uncultured tissue. Section identity is unconfirmed. Ex vivo cultures are excluded. · 原文图 1 与未培养组织实验记录同一名鼻腔鼻窦癌患者的 H&E、INI1 免疫组化和 Xenium。仅确认病例关联，离体培养切片单列。
+
+### Ivosidenib and nivolumab · Ivosidenib + nivolumab · 肝内胆管癌（IDH1 突变试验的空间组学子研究） [OP-D-Z51]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z51/
+
+- OP-D-Z51-1 | Pre- and on-treatment H&E × Visium HD (patient) · 治疗前和治疗中 H&E × Visium HD（病例级） | 1 / 1 patients | C | open | The repository and trial methods describe pre- and on-treatment pathology and Visium HD outputs for one intrahepatic cholangiocarcinoma patient. Both biopsies count once at patient level. · 仓储与论文对应到 1 名肝内胆管癌患者的治疗前和治疗中活检，两次取材均有病理图与 Visium HD 输出。仅计 1 人，范围限于该空间组学子研究。
+
+### T-UNI · high-grade serous ovarian cancer · T-UNI 验证组织 · 高级别浆液性卵巢癌 [OP-D-Z26]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z26/
+
+- OP-D-Z26-1 | Ovarian cancer H&E × processed Visium HD counts · 卵巢癌 H&E × Visium HD 处理后计数 | 1 / 1 samples | C | open | The data availability statement links one high-grade serous ovarian cancer specimen to H&E and processed Visium HD counts. Raw reads were not deposited. Breast cohorts are excluded. · 论文的数据可用性声明明确 1 份高级别浆液性卵巢癌验证标本存有 H&E 及处理后的 Visium HD 基因计数。原始测序未存档，其他乳腺癌队列单列。
+
+### Xenium and IHC workflow · Xenium 与 IHC 工作流 · 头颈鳞癌 [OP-D-Z40]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z40/
+
+- OP-D-Z40-1 | H&E and IHC × Xenium · H&E、IHC × Xenium | Unknown · 待核 unknown | D | open | The protocol provides H&E, IHC, Xenium output and a QuPath project. The number of distinct paired tumor specimens remains unclear. · 协议仓储同时列有 H&E、IHC、Xenium 输出和 QuPath 项目。示范包的文件种类可确认，缺少能确定独立肿瘤标本数的对应表。
+
+### ST-FFPE-mIF · 结直肠癌 [OP-D-Z54]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z54/
+
+- OP-D-Z54-1 | IHC and multiplex fluorescence × spatial FFPE expression · 免疫组化、多重荧光 × FFPE 空间表达 | Unknown · 待核 unknown | D | open | Multiplex IF and Stereo-seq use the same section. Chromogenic IHC uses adjacent sections. Repeatability fields do not establish a three-way specimen count. · 论文说明多重免疫荧光和 Stereo-seq 在同一切片进行，常规显色免疫组化来自相邻切片。重复性实验的视野数无法确定三模态共同覆盖的标本数。
+
+### Lung adenocarcinoma · two growth patterns · LUAD · 两种生长方式 · 肺腺癌 [OP-D-Z69]
+
+https://oncomodal.pages.dev/datasets/OP-D-Z69/
+
+- OP-D-Z69-1 | Lung adenocarcinoma H&E × Visium on the same section · 肺腺癌同切片 H&E × Visium | 2 / 2 samples | C | open | Two lung adenocarcinoma specimens, lepidic and solid, underwent H&E scanning followed by Visium on the same sections. Archive naming discrepancies remain unresolved. Patient count is not inferred. · 仓储方法与论文记录 2 份肺腺癌组织，分别为贴壁型和实体型。各切片先扫描 H&E，再去除盖玻片进行 Visium。文件命名差异仍待核对，未推断患者人数。
+
+### HEST-1k · tumor subset · HEST-1k (Tumor Subset) · Pan-Cancer (25 Cancer Types) [OP-D-001]
+
+https://oncomodal.pages.dev/datasets/OP-D-001/
+
+- OP-D-001-1 | H&E whole slides × spatial transcriptomics · H&E 全切片 × 空间转录组 | 398 samples | C | open | Counts come from the aggregate sample index. Unique donors and overlap with original cohorts remain unresolved. Repository access uses automatic approval. · 按聚合库样本索引计数。独立患者人数和与原始队列的重叠尚未核实。访问时需按仓储要求申请自动授权。
+
+### Steiner LUAD · GSE273378 × Zenodo · 肺腺癌 [OP-D-NEW01]
+
+https://oncomodal.pages.dev/datasets/OP-D-NEW01/
+
+- OP-D-NEW01-1 | H&E image ∩ spatial transcriptomics · H&E 组织图像 ∩ 空间转录组 | 16 / 16 samples | C | open | The repository links 16 full-resolution H&E images to 16 GEO Visium samples from 14 tumors. The study analyzed 15 samples from 13 tumors after QC. Counts refer to the published sample mapping, without downloading files. · Zenodo 公开对应表将 16 张高分辨率 H&E 图像逐一对应至 16 份 GEO Visium 样本，来自 14 个肿瘤。论文质控后分析 13 个肿瘤的 15 份样本。这里按发布样本计数，文件未逐一下载。
+
+### 10x Visium HD · Human Colorectal Cancer FFPE (2024) · 结肠癌 [OP-D-NEW02]
+
+https://oncomodal.pages.dev/datasets/OP-D-NEW02/
+
+- OP-D-NEW02-1 | H&E image ∩ spatial transcriptomics · H&E 组织图像 ∩ 空间转录组 | 1 / 1 sections | C | open | Only the single sigmoid colon cancer FFPE section released in March 2024 is counted. The repository describes H&E imaging, Visium HD and image-aligned expression matrices. Other specimens in the 2025 publication are excluded. · 仅指 10x 于 2024 年 3 月发布的单份乙状结肠癌 FFPE 标本。该切片接受 H&E 成像及 Visium HD 测量，仓库说明提供图像配准和表达矩阵。2025 年论文另含其他样本，不计入此条。
+
+### Moncada PDAC · GSE111672 · 胰腺导管腺癌 [OP-D-NEW03]
+
+https://oncomodal.pages.dev/datasets/OP-D-NEW03/
+
+- OP-D-NEW03-1 | H&E image ∩ spatial transcriptomics · H&E 组织图像 ∩ 空间转录组 | Unknown · 待核 sections | D | open | Of ten spatial transcriptomic sections, nine GEO manifests were confirmed to list both H&E and spatial expression files. One manifest remains unresolved. The full intersection is unknown. Do not infer a patient count or a single-cell intersection. · GEO 共 10 个空间切片条目，9 个条目的公开清单可同时核见 JPG 图与 TSV 表达文件，剩余 1 个待核。保留分母 10，完整交集未知。
+
+### Ravi GBM · Freiburg Visium · 胶质母细胞瘤 [OP-D-NEW04]
+
+https://oncomodal.pages.dev/datasets/OP-D-NEW04/
+
+- OP-D-NEW04-1 | H&E image ∩ spatial transcriptomics · H&E 组织图像 ∩ 空间转录组 | Unknown · 待核 samples | D | open | The Dryad Visium README describes H&E, tissue images, coordinates and expression matrices in each sample directory. The revised archive was not unpacked. Tumor sample, patient and additional modality intersections remain unverified. · 修订版仓储按样本描述 Visium 图像、矩阵和位置文件。清单区分皮层与肿瘤组织，肿瘤专属的成对标本总数尚未核实。
+
+### MOSAIC Breast Cancer · H&E and Chromium Flex · Breast cancer [OP-A-MOSAIC]
+
+https://oncomodal.pages.dev/datasets/OP-A-MOSAIC/
+
+- OP-A-MOSAIC-1 | Breast H&E × single-nucleus RNA after QC · 乳腺癌 H&E × 单核 RNA（质控后） | 3 / 4 patients | C | open | SLIDE-EX evaluated matched H&E slides and Chromium Flex single-nucleus profiles from 3 of 4 breast cancer patients after cell-recovery QC. The sections came from the same archival block. The count describes the validation subset. · 乳腺癌子队列有 4 名患者。SLIDE-EX 论文明确以匹配的 H&E 全切片和 Chromium Flex 单核表达数据验证，排除 1 名细胞回收不足者，实际分析 3 名。按患者配对，来自同一组织块的不同切片。
+
+### Ivy GAP · Anatomic Structures RNA-Seq · Glioblastoma [OP-A-IVY]
+
+https://oncomodal.pages.dev/datasets/OP-A-IVY/
+
+- OP-A-IVY-1 | Histology × microdissection RNA · 组织病理 × 显微切割 RNA | Unknown · 待核 samples | D | open | The Allen sample table links microdissected RNA samples to histology of their source tumor sub-blocks. The anatomical structures study reports 122 RNA samples from 10 tumors. The image intersection was not recounted. Only the Allen histology and RNA branch is included. · Allen 下载表将显微切割 RNA 样本链接至来源肿瘤子块的病理图像。解剖结构分支有 10 个肿瘤、122 份 RNA 样本。尚未逐项核对图像交集，配对数留空。此处只含 Allen 病理和 RNA 数据。
+
+### Janesick Breast Cancer FFPE · H&E and scFFPE-seq · Breast cancer [OP-A-FFPE]
+
+https://oncomodal.pages.dev/datasets/OP-A-FFPE/
+
+- OP-A-FFPE-1 | H&E × scFFPE-seq from the same block · 同一组织块 H&E × 单细胞 RNA | 1 / 2 samples | C | open | One of two breast cancer FFPE blocks provided both post-Xenium H&E imaging and non-spatial Chromium Flex scFFPE-seq. Flanking curls were pooled for single-cell sequencing. The count is per block, independent of technical replicates. · 两块乳腺癌 FFPE 组织中，一块同时有 Xenium 后 H&E 图像与非空间 Chromium Flex 单细胞 RNA 测序。分子检测取材于连续切片两侧的组织卷，同一组织块计一次。
+- OP-A-FFPE-xenium | Post-Xenium H&E × spatial expression · Xenium 后 H&E × 空间表达 | Unknown · 待核 samples | D | open | Spatial arm of the same study. Section count pending. · 同源空间分支，组织块与切片数待逐项复核。
+
+### Milan IDH-mutant glioma multimodal recurrence cohort · IDH-mutant glioma [OP-A-MILAN]
+
+https://oncomodal.pages.dev/datasets/OP-A-MILAN/
+
+- OP-A-MILAN-1 | MRI × transcriptomics × proteomics (study) · MRI × 转录组 × 蛋白质组（论文） | 44 / 160 patients | C | pending | Of 160 Milan participants, 44 had imaging, transcriptomic and proteomic data in Fig. 1C. MRI plus gene and protein signatures covered 56 and 89 people respectively. GEO GSE226321 and ProteomeXchange PXD038040 are catalogued. The paper links de-identified images to Zenodo 13833983. Imaging files and cross-repository mapping remain unverified. · 米兰原始研究队列 160 人。图 1C 报告 44 人同时有影像、转录组和蛋白质组，MRI 与基因签名 56 人、与蛋白签名 89 人，不能相加。论文列出脱敏影像 Zenodo 13833983，GEO GSE226321 和 ProteomeXchange PXD038040 两端可查。影像仓储本轮未能展开，文件范围及跨库对应关系待核。
+- OP-A-MILAN-rna | MRI × gene signature (study) · MRI × 基因签名（论文） | 56 / 160 patients | C | pending | Of 160 Milan participants, 44 had imaging, transcriptomic and proteomic data in Fig. 1C. MRI plus gene and protein signatures covered 56 and 89 people respectively. GEO GSE226321 and ProteomeXchange PXD038040 are catalogued. The paper links de-identified images to Zenodo 13833983. Imaging files and cross-repository mapping remain unverified. · 米兰原始研究队列 160 人。图 1C 报告 44 人同时有影像、转录组和蛋白质组，MRI 与基因签名 56 人、与蛋白签名 89 人，不能相加。论文列出脱敏影像 Zenodo 13833983，GEO GSE226321 和 ProteomeXchange PXD038040 两端可查。影像仓储本轮未能展开，文件范围及跨库对应关系待核。
+- OP-A-MILAN-prot | MRI × protein signature (study) · MRI × 蛋白签名（论文） | 89 / 160 patients | C | pending | Of 160 Milan participants, 44 had imaging, transcriptomic and proteomic data in Fig. 1C. MRI plus gene and protein signatures covered 56 and 89 people respectively. GEO GSE226321 and ProteomeXchange PXD038040 are catalogued. The paper links de-identified images to Zenodo 13833983. Imaging files and cross-repository mapping remain unverified. · 米兰原始研究队列 160 人。图 1C 报告 44 人同时有影像、转录组和蛋白质组，MRI 与基因签名 56 人、与蛋白签名 89 人，不能相加。论文列出脱敏影像 Zenodo 13833983，GEO GSE226321 和 ProteomeXchange PXD038040 两端可查。影像仓储本轮未能展开，文件范围及跨库对应关系待核。
+
+### FHCC-PTRC Melanoma · H&E and TMT proteomics · Metastatic cutaneous melanoma [OP-A-FHCC]
+
+https://oncomodal.pages.dev/datasets/OP-A-FHCC/
+
+- OP-A-FHCC-1 | H&E × TMT proteomics (specimens) · H&E × TMT 蛋白组（研究标本） | 208 / 208 samples | C | open | The study links H&E to 208 pretreatment specimens from 207 participants. There are 241 image files. PDC post-QC overlap has not been recomputed. Raw DNA and RNA require approval. · 研究纳入 207 人的 208 份治疗前标本，每份至少一张邻片 H&E，共 241 个图像文件。按研究标本与 TMT 蛋白组的对应关系计数。未复算 PDC 质控后交集，原始 DNA、RNA 受控。
+
+### Okayama pulmonary pleomorphic carcinoma · GeoMx · Pulmonary pleomorphic carcinoma [OP-D-PPC]
+
+https://oncomodal.pages.dev/datasets/OP-D-PPC/
+
+- OP-D-PPC-1 | Pulmonary pleomorphic carcinoma H&E × GeoMx · 肺多形性癌 H&E × GeoMx | 2 sections | C | open | The study analyzed nine FFPE specimens. The public H&E file list has two image pairs used for GeoMx. Each high/low pair represents one tissue section. ROI mapping is pending. · 论文报告 9 份 FFPE 标本。Zenodo 文件清单可见 2 组用于 GeoMx 分析的 H&E 图像，每组高低倍对应同一切片。仅计公开列出的 2 组，未逐区域复算。
+
+### 10x Visium HD 3′ · Ovarian cancer fresh frozen · Ovarian cancer [OP-D-HDO]
+
+https://oncomodal.pages.dev/datasets/OP-D-HDO/
+
+- OP-D-HDO-1 | Ovarian H&E × Visium HD 3′ · 卵巢癌 H&E × Visium HD 3′ | 1 / 1 sections | C | open | One fresh-frozen H&E section with aligned Visium HD 3′ expression. · 官方示例含 1 个新鲜冻存组织切片，H&E 与 Visium HD 3′ 表达矩阵完成配准。
+
+### 10x Visium HD · Lung adenocarcinoma post-Xenium · Lung adenocarcinoma [OP-D-HDL]
+
+https://oncomodal.pages.dev/datasets/OP-D-HDL/
+
+- OP-D-HDL-1 | Lung H&E × Visium HD · 肺癌 H&E × Visium HD | 4 / 4 sections | C | open | Four serial-section experiments from one lung tissue, including controls. H&E and Visium HD only. No inference of four distinct patients or four Xenium matches. · 来自同一肺腺癌组织的 4 个连续切片实验，含对照。仅统计 H&E 和 Visium HD，不将对照算作 Xenium 三模态。
+
+### 10x Visium HD · 11 mm multi-tumor tissue array · Breast, lung and colon cancer [OP-D-HDT]
+
+https://oncomodal.pages.dev/datasets/OP-D-HDT/
+
+- OP-D-HDT-1 | Tissue array H&E × Visium HD · 组织阵列 H&E × Visium HD | 1 / 1 sections | C | open | One mixed tissue array section with H&E and aligned spatial expression. Patient and tumor-specific core counts are unavailable. · 乳腺、肺和结肠癌混合组织阵列。1 张切片配准 H&E 与空间表达。各癌种的芯数和患者人数均待核。
+
+### FFPE ST · Ovarian carcinosarcoma omental metastasis · Ovarian carcinosarcoma [OP-D-OCS]
+
+https://oncomodal.pages.dev/datasets/OP-D-OCS/
+
+- OP-D-OCS-1 | Ovarian carcinosarcoma H&E × spatial expression · 卵巢癌肉瘤 H&E × 空间表达 | 4 / 4 sections | C | open | Four H&E and spatial-expression sections from two FFPE blocks derived from a single omental biopsy. Only the ovarian carcinosarcoma branch is counted. Processed data are public and raw reads require a separate MTA. · 原始研究取同一份网膜转移灶活检，两个组织块各取相邻两片，共 4 张切片用于 H&E 和空间表达。仅计卵巢癌肉瘤分支，公开资料含组织图像及处理后表达，原始测序需另签协议。
+
+### HBCIS · Human breast cancer in situ capturing transcriptomics · Breast cancer [OP-D-HBCIS]
+
+https://oncomodal.pages.dev/datasets/OP-D-HBCIS/
+
+- OP-D-HBCIS-1 | Breast H&E × spatial expression · 乳腺癌 H&E × 空间表达 | 68 / 68 sections | C | open | Version 5 links 23 participants to tissue replicates. After exclusion of one low-quality replicate, the analysis describes 68 H&E sections with spatial expression. The count is in sections, not people. · Mendeley 第 5 版收录 23 名乳腺癌患者。原始三重复设计中去除 1 份低质量材料，论文使用 68 张 H&E 和空间表达配套切片。按切片计，不能把 68 当作患者数。
+
+### PTRC-HGSOC · FFPE discovery cohort · High-grade serous ovarian carcinoma [OP-A-PTRC-OV]
+
+https://oncomodal.pages.dev/datasets/OP-A-PTRC-OV/
+
+- OP-A-PTRC-OV-1 | H&E × proteomics (FFPE discovery arm) · H&E × 蛋白组（FFPE 发现队列） | 158 / 158 patients | C | open | TCIA lists 348 bookend slides from 174 tumors representing 158 patients. The study reports 158 with pathology, proteomics and platinum response. FFPE discovery only. Raw RNA and whole-genome reads require separate approval. · TCIA 明确 174 份肿瘤材料来自 158 名患者，共 348 张首尾 H&E。论文报告 158 人同时有病理、蛋白组和铂类疗效资料。只计 FFPE 发现队列的 WSI 与蛋白组，原始 RNA 与 WGS 另受控。
+
+### MSK MIND · NSCLC anti-PD-(L)1 · Advanced non-small cell lung cancer [OP-A-MIND]
+
+https://oncomodal.pages.dev/datasets/OP-A-MIND/
+
+- OP-A-MIND-1 | CT × PD-L1 IHC × genomics · CT × PD-L1 免疫组化 × 基因组 | 81 / 247 patients | C | pending | Figure 1b reports 81 of 247 patients with all three analysis modalities. CT and genomics cover 187 patients and PD-L1 IHC and genomics cover 105. Synapse files and cBioPortal mappings have not been independently reconciled. · 研究图 1b 列出 247 人，其中仅有基因组 36 人、放射及基因组 106 人、病理及基因组 24 人、三端齐全 81 人。按分析口径，CT 与基因组 187 人、PD-L1 免疫组化图像与基因组 105 人。论文公开研究入口，个别文件权限和跨库清单尚未逐例核实。
+- OP-A-MIND-CT | CT × genomics · CT × 基因组 | 187 / 247 patients | C | pending | Figure 1b reports 81 of 247 patients with all three analysis modalities. CT and genomics cover 187 patients and PD-L1 IHC and genomics cover 105. Synapse files and cBioPortal mappings have not been independently reconciled. · 研究图 1b 列出 247 人，其中仅有基因组 36 人、放射及基因组 106 人、病理及基因组 24 人、三端齐全 81 人。按分析口径，CT 与基因组 187 人、PD-L1 免疫组化图像与基因组 105 人。论文公开研究入口，个别文件权限和跨库清单尚未逐例核实。
+- OP-A-MIND-IHC | PD-L1 IHC × genomics · PD-L1 免疫组化 × 基因组 | 105 / 247 patients | C | pending | Figure 1b reports 81 of 247 patients with all three analysis modalities. CT and genomics cover 187 patients and PD-L1 IHC and genomics cover 105. Synapse files and cBioPortal mappings have not been independently reconciled. · 研究图 1b 列出 247 人，其中仅有基因组 36 人、放射及基因组 106 人、病理及基因组 24 人、三端齐全 81 人。按分析口径，CT 与基因组 187 人、PD-L1 免疫组化图像与基因组 105 人。论文公开研究入口，个别文件权限和跨库清单尚未逐例核实。
+
+### Ji · Cutaneous squamous cell carcinoma ST · Cutaneous squamous cell carcinoma [OP-D-JI]
+
+https://oncomodal.pages.dev/datasets/OP-D-JI/
+
+- OP-D-JI-1 | Skin SCC H&E × original ST · 皮肤鳞癌 H&E × 传统空间表达 | 12 sections | C | open | The legacy spatial transcriptomics analysis used 12 sections from four patients. The 16 GEO records also cover a Visium branch. Image-to-matrix file matching remains pending. · 仅计原文 4 名患者的传统空间转录组分析子集，共 12 个切片层面。GEO 的 16 条样本记录还涉及 Visium，不能将技术重复或其他分支当作新增病例。仓储同时列出图像和表达文件，逐文件对应待核。
+
+### 10x Visium · Breast cancer block A section 1 · Invasive ductal carcinoma of the breast [OP-D-BR-A1]
+
+https://oncomodal.pages.dev/datasets/OP-D-BR-A1/
+
+- OP-D-BR-A1-1 | Breast H&E × Visium (A1) · 乳腺癌 H&E × Visium（A1） | 1 / 1 sections | C | open | One Visium section of breast invasive ductal carcinoma with a matching H&E image. Block A section 1 only. · 10x 官方单切片示例，乳腺浸润性导管癌同片 H&E 和 Visium 空间表达。仅计 A 块第 1 层面。
+
+### STHELAR · Tumor subset · Multiple cancers · human Xenium tumor subset [OP-D-STHELAR]
+
+https://oncomodal.pages.dev/datasets/OP-D-STHELAR/
+
+- OP-D-STHELAR-1 | H&E × Xenium (cancer subset) · H&E × Xenium（癌症子集） | 22 / 31 sections | C | open | The paper describes 22 tumor-derived sections within 31 human Xenium sections with registered H&E. Count by section only. Original slide sources are listed in Table 1. · 原文报告 31 张人源切片，对应 22 名癌症患者和 9 名非癌患者，均有 Xenium 表达与配准 H&E。保留肿瘤子集的切片口径。归档包含配准图块和计数，原图需参见原文表 1。
+
+### STimage-1K4M · Human cancer slides · Multiple cancers · human tumor slide subset [OP-D-STIMAGE]
+
+https://oncomodal.pages.dev/datasets/OP-D-STIMAGE/
+
+- OP-D-STIMAGE-1 | Histology × spatial expression (cancer subset) · 组织图像 × 空间表达（癌症子集） | 399 / 662 slides | C | open | The collection includes 1,149 slides across species and tissues. A secondary annotation of 662 human slides classified 399 cancer slides in Figure 2a. No patient-level inference. · 原库含 1,149 张不同物种、组织及疾病状态的切片。独立二次研究图 2a 对 662 张人源切片分类，其中 399 张为癌症切片。按二次分类计，不推定独立患者数或完整下载交集。
+
+### CINI · cutaneous squamous cell carcinoma · Cutaneous squamous cell carcinoma [OP-D-CINI]
+
+https://oncomodal.pages.dev/datasets/OP-D-CINI/
+
+- OP-D-CINI-1 | Histology × Visium spatial expression · 组织图像 × Visium 空间表达 | 11 / 11 samples | C | open | All 11 GEO sample entries list a tissue image, spot coordinates, expression matrix, barcodes and features. The protocol uses serial sections for H&E and spatial profiling. Patient identity and barcode alignment have not been rechecked. · GEO 空间分支的 11 个样本条目均列有组织图、点位坐标、表达矩阵、条码和基因表。H&E 与空间检测为连续切片。未重算患者数或条码对齐。
+
+### Cochin · adrenocortical carcinoma Visium · Adrenocortical carcinoma [OP-D-COCHIN]
+
+https://oncomodal.pages.dev/datasets/OP-D-COCHIN/
+
+- OP-D-COCHIN-1 | Histology × Visium spatial expression · 组织图像 × Visium 空间表达 | 1 / 1 samples | C | open | One human adrenocortical carcinoma specimen. The repository lists tissue images, coordinates, scale factors and the filtered expression matrix. · 仓储明确 1 份肾上腺皮质癌样本，公开目录含高低分辨率 H&E、坐标、缩放参数及过滤后的表达矩阵。仅计一份标本。
+
+### 10x Visium HD 3′ · Pancreatic cancer fresh frozen · Pancreatic cancer [OP-D-HD-PAN]
+
+https://oncomodal.pages.dev/datasets/OP-D-HD-PAN/
+
+- OP-D-HD-PAN-1 | Pancreatic H&E × Visium HD 3′ · 胰腺癌 H&E × Visium HD 3′ | 1 / 1 sections | C | open | One fresh-frozen pancreatic cancer section with H&E imaging, alignment and Visium HD 3′ gene-expression output. · 官方技术示例为 1 个新鲜冻存胰腺癌切片。说明页记录 H&E 成像、图像配准与表达矩阵生成。
+
+### Gastric cancer LAR atlas · GSE270678 · Gastric cancer [OP-D-GASTRIC]
+
+https://oncomodal.pages.dev/datasets/OP-D-GASTRIC/
+
+- OP-D-GASTRIC-1 | Gastric histology × Visium · 胃癌组织图 × Visium | Unknown · 待核 sections | D | open | GEO lists 33 primary sections from 19 tumors and 39 replicates. Each of 14 inspected entries lists a tissue image, positions and an H5 matrix. The full intersection remains unresolved. · GEO 收录 72 个空间条目，主研究为 19 份肿瘤标本的 33 个切片，另含 39 次重复。抽核 14 个不同条目均列出图像、位置及 H5 表达矩阵。完整交集留空。
+
+### PLANet 1.0 · multiregion hepatocellular carcinoma · Hepatocellular carcinoma [OP-D-PLANET]
+
+https://oncomodal.pages.dev/datasets/OP-D-PLANET/
+
+- OP-D-PLANET-1 | Multiregion liver histology × Visium · 肝癌多区域组织图 × Visium | Unknown · 待核 samples | D | open | The spatial arm covers 17 tissues from four participants, including non-tumor material. Three inspected GEO entries each list images, coordinates and expression. The tumor-only intersection is pending. · 空间研究共 4 名患者的 17 份组织，含肿瘤及非肿瘤取材。抽核 3 个 GEO 条目均可见组织图、点位及表达矩阵。未核清肿瘤专属配对数，暂留空。
