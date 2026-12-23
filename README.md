@@ -16,6 +16,14 @@
 >
 > 如果 OncoModal 帮你找到了适合研究的数据，欢迎点击本页右上角的 **Star**，方便下次回来查找。
 
+## Which public multimodal cancer databases should I use? · 有哪些公开的肿瘤多模态数据库？
+
+[中文专题](https://oncomodal.pages.dev/topics/) · [English guides](https://oncomodal.pages.dev/en/topics/) · [Seven research questions and data sources · 七个研究问题与数据来源](RESEARCH.md)
+
+**Matched pathology and RNA-seq across 33 TCGA projects.** With a minimum of 500 matched patients per project, eight projects qualify when any whole-slide image is eligible. Four qualify when the study requires an FFPE diagnostic slide. [Read the analysis](https://oncomodal.pages.dev/en/analysis/tcga-wsi-rna/)
+
+**同一患者有病理切片和 RNA 测序的 TCGA 项目中，哪些能达到 500 人？** 允许任一全切片图像时有 8 个项目达标。限于福尔马林固定、石蜡包埋（FFPE）的诊断切片后，剩下乳腺癌、肾透明细胞癌、甲状腺癌和子宫内膜癌 4 个项目。[查看分析](https://oncomodal.pages.dev/analysis/tcga-wsi-rna/) · [33 个项目的汇总表](projects.csv) · [R 复算脚本](reproduce_tcga.R)
+
 ## Query with an AI assistant · 用大模型查询
 
 [API guide · 接口说明](https://oncomodal.pages.dev/api/) · [Dataset directory · 数据集目录](https://oncomodal.pages.dev/datasets/) · [GitHub index · 仓库内索引](CATALOGUE.md) · [llms.txt](https://oncomodal.pages.dev/llms.txt) · [OpenAPI 3.1](https://oncomodal.pages.dev/openapi.json)

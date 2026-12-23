@@ -6,6 +6,14 @@
 
 Public GET requests need no sign-in. Use short keywords or filter codes. Preserve the matching definition, counting unit, denominator, evidence level, version and access conditions. A null count is unknown. Zero is an observed zero. Overlapping cohorts cannot be added. Cite the stable citation_url and original sources.
 
+## Research guides and original analyses
+
+- [Multimodal cancer data guides](https://oncomodal.pages.dev/en/topics/)
+- [肿瘤多模态数据研究指南](https://oncomodal.pages.dev/topics/)
+- [TCGA 33 projects · WSI and RNA-seq](https://oncomodal.pages.dev/en/analysis/tcga-wsi-rna/)
+- [TCGA 病理切片口径敏感性分析](https://oncomodal.pages.dev/analysis/tcga-wsi-rna/)
+- [Topic records · 专题索引 JSON](https://oncomodal.pages.dev/api/v1/topics/index.json)
+
 ## Search and retrieval
 
 - [API guide with runnable examples](https://oncomodal.pages.dev/api/)
