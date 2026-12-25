@@ -90,3 +90,17 @@ The five tracks cover imaging and omics, radiology and pathology, multiple imagi
 **Hongwei Liu. OncoModal — Multimodal Cancer Dataset Atlas. Catalogue v1.3.2 (2026).** [https://oncomodal.pages.dev/](https://oncomodal.pages.dev/)
 
 Please also cite the original datasets and publications you use. 使用具体数据集时，请同时引用原始数据及相关论文。
+
+## TCGA-ESCA cross-subtype comparative study (V3.2.0) · 食管癌跨亚型比较研究
+
+- **Study page · 研究页**: [https://oncomodal.pages.dev/analysis/tcga-esca/](https://oncomodal.pages.dev/analysis/tcga-esca/)
+- **Machine-readable JSON · 研究接口**: [https://oncomodal.pages.dev/api/v1/analysis/TCGA-ESCA.json](https://oncomodal.pages.dev/api/v1/analysis/TCGA-ESCA.json)
+- **Aggregate verification package · 公开复算包**: [TCGA-ESCA_v3.2.zip](https://oncomodal.pages.dev/data/TCGA-ESCA_v3.2.zip) (`177,653` bytes, SHA-256 `2f4c73b4e852cede91d3531fbe760585b790ca908f65b52ae0eb1de8c1a2689e`)
+
+**Cohort definitions and review status · 人群口径与复核边界**
+
+- **Same-primary-sample four-modality pairing**: `170` patients across the full TCGA-ESCA project (`185` total); after excluding `2` gastric cardia (`C16.0`) cases, the primary esophageal (`C15`) main analysis comprises **`168` patients** (`ESCC94` = `94`, `EAC74` = `74`; `672` selected files).
+- **Sensitivity subset (`155` patients)**: `ESCC` `86` + `EAC` `69`, excluding only `13` slide-threshold-sensitive cases (`8` ESCC + `5` EAC). This `155` is an internal sensitivity subset of the `168` main cohort and is **distinct from the catalogue diagnostic-slide count (`155/185`)**; it is not an independent validation cohort.
+- **Pending expert review (`57` patients total: `31` ESCC + `26` EAC)**: comprises all `13` threshold-sensitive cases (`8` ESCC + `5` EAC) plus `44` cases with other technical/clinical review flags (`23` ESCC + `21` EAC); all `57` remain pending expert sign-off.
+- **Verification scope and non-claims**: The public ZIP contains `21` aggregate/code files (`14` CSVs) that reproduce full-family Benjamini–Hochberg adjustments for `32` pathology features, `86` somatic mutation genes, and `480` pathology–omics partial correlations (`verify.py` and `reproduce.R`). For RNA (`14,842` tested genes) and DNA methylation (`352,851` tested cg probes), only the top `20` main-analysis rows are published; full-family multiple-testing recalculation requires harmonised full input matrices obtained under applicable access rules. V3.2 reports descriptive/exploratory subtype comparisons only and makes no external validation or clinical predictive performance claims.
+- **Citation**: Hongwei Liu. *OncoModal TCGA-ESCA Cross-Subtype Comparative Study (v3.2.0, 2026)*. [https://oncomodal.pages.dev/analysis/tcga-esca/](https://oncomodal.pages.dev/analysis/tcga-esca/)
